@@ -72,5 +72,13 @@ approval for writes — is owned by [DATA_SAFETY.md](../../DATA_SAFETY.md).
 ## Project rules
 
 <!-- factory:slot security-project -->
-TODO(bootstrap): project-specific security or compliance rules (regulated data, retention, environments that are read-only, external policies to follow) — or state "none".
+- **Regulated data:** guest phone numbers and surnames are personal data (UK GDPR,
+  India DPDP Act). Collect only what the RSVP needs; admins delete a household on
+  request; all guest data is deleted within 90 days after the event.
+- **Retention:** login attempts are deleted after 30 days ([supabase](../data/supabase.md)).
+- **Read-only for agents:** `supabase-production`.
+- **Couple photos:** only on the gated site and in the private repo; never published
+  elsewhere without the couple's approval.
+- **Keys:** Supabase anon key in the browser only; the service-role key never in the
+  browser or the repo.
 <!-- /factory:slot -->

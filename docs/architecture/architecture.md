@@ -5,7 +5,38 @@
 
 ## Overview
 
-<!-- factory:slot architecture-overview -->TODO(bootstrap): describe the system in a few paragraphs — components, how they interact, main data flow. Current state only.<!-- /factory:slot -->
+<!-- factory:slot architecture-overview -->
+**Proposed; no code exists yet.** One React single-page app (Vite + TypeScript)
+served as static files from Cloudflare Pages, with two route areas: the **guest
+site** (`/`) and the **admin site** (`/admin`), split into separate bundles. Data
+lives in Supabase (free tier) Postgres.
+
+- **Guest flow:** the guest opens a WhatsApp link, enters phone number and
+  surname; a database function `guest_login` normalises the phone to E.164
+  (`+44…`, `+91…`), compares the surname case-insensitively and on a match
+  returns a short-lived token scoped to that household. The guest reads and
+  writes only its own household's RSVP (party mode "Whole family" plus headcount,
+  or 1-8) through `guest_*` functions, which refuse writes after the deadline.
+- **Brute-force protection:** `guest_login` records failed attempts per phone
+  and per client; 5 failures within 15 minutes lock that phone or client out for
+  15 minutes. The guest sees a neutral "try again later"; correct details are
+  refused while locked; failures never reveal whether phone or surname was wrong.
+  Admins see active lockouts and can clear them.
+- **Admin flow:** admins sign in with Supabase Auth (email); only users on the
+  admin allow-list can read or write tables. Admins manage households (including
+  the admin-only `side`: groom or bride), view the per-household headcount
+  dashboard with filters, export CSV in the browser, and per household generate a
+  `wa.me/<phone>?text=<message + link>` invite link and record when it was sent.
+- **Content:** all text comes from `content/en.json` and `content/gu.json`
+  (identical keys), switched by a language toggle; event settings (dates,
+  deadline, venue) from `content/event.json`. Files are bundled, so an edit is a
+  rebuild and redeploy, not a code change.
+- **Data model:** `households` (surname, phone, side, invite sent time), `rsvps`
+  (one per household: attending, party mode, headcount, updated time), `admins`,
+  `login_attempts`.
+- **Privacy:** row-level security denies the public key all table access; guests
+  reach data only through the `guest_*` functions.
+<!-- /factory:slot -->
 
 ## Layout
 
@@ -13,12 +44,35 @@ Documentation paths follow `factory.toml` `[layout]`: docs `docs/`, process `doc
 
 No code units are declared yet; add `[[units]]` entries to `factory.toml`.
 
-<!-- factory:slot architecture-layout -->TODO(bootstrap): describe the repository layout beyond the units above — top-level directories, ownership boundaries and what each contains.<!-- /factory:slot -->
+<!-- factory:slot architecture-layout -->
+Proposed: `web/` is the React app (`src/guest/`, `src/admin/`, `src/shared/` for
+UI components, i18n and phone normalisation; `content/` for the JSON files);
+`supabase/` holds migrations, RLS policies, database functions and a synthetic-only
+seed; `e2e/` holds Playwright journeys.
+<!-- /factory:slot -->
 
 ## Boundaries and dependencies
 
-<!-- factory:slot architecture-boundaries -->TODO(bootstrap): state which units may depend on which, public interfaces between them, and what must never cross a boundary.<!-- /factory:slot -->
+<!-- factory:slot architecture-boundaries -->
+- `guest/` and `admin/` import from `shared/`, never from each other.
+- Guest code calls only `guest_*` database functions; table access is admin-only.
+- `guest_*` functions never return `side`, other households' data, or lockout
+  detail beyond "locked".
+- No guest-identifying data in the repo, logs or analytics; the seed is synthetic.
+- No copy in components: every string is an i18n key present in both language files.
+<!-- /factory:slot -->
 
 ## Decisions
 
-<!-- factory:slot architecture-decisions -->TODO(bootstrap): record the standing architectural decisions (one line each: decision, reason, owner). Superseded ones are deleted; history lives in git.<!-- /factory:slot -->
+<!-- factory:slot architecture-decisions -->
+Owner of all: the project lead.
+
+1. One React + Vite + TypeScript app, guest `/` and admin `/admin` as separate bundles — simpler than two deployments.
+2. Supabase free tier — Postgres, RLS, auth and database functions at no cost.
+3. Cloudflare Pages static hosting — free, unlimited bandwidth.
+4. Server-side phone + surname login, no OTP — vision principle 2.
+5. Lockout after 5 failed logins in 15 minutes, per phone and per client — blocks guessing without paid OTP; numbers tunable.
+6. `wa.me` click-to-chat invites — vision principle 6.
+7. Per-language JSON content with identical keys, enforced by a test — vision principle 5.
+8. Household `side` (groom/bride) is admin-only data — guests never see it.
+<!-- /factory:slot -->

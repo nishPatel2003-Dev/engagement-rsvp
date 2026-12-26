@@ -53,7 +53,9 @@ Regression Coverage table. Never take an OS-level screenshot, and a screenshot n
 proves a pass ([security](security_and_compliance.md)).
 
 <!-- factory:slot walkthrough-driver -->
-TODO(bootstrap): name this project's driver (e2e/smoke command, Playwright for a browser UI, or manual checklist) and its run command.
+Automated: Playwright, `npx playwright test` against local (phone 360×740 and desktop,
+EN/GU, reduced motion on and off). Interactive walks: Playwright MCP accessibility
+snapshots (user enables it in /mcps). Fallback: a manual checklist on a real phone.
 <!-- /factory:slot -->
 
 ## Time budget

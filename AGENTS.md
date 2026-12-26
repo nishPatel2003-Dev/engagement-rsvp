@@ -4,7 +4,8 @@ Copilot/OpenCode entry point: read only your task row; links aren't auto-loaded,
 project-relative.
 
 <!-- factory:slot project-context -->
-TODO(bootstrap): ≤2-line pointer: what this is, for whom; detail lives in vision.md.
+Mobile-first bilingual (EN/GU) engagement RSVP site: guest site (phone + surname login, per-household RSVP) and admin site
+(guests, WhatsApp click-to-chat invites, per-household headcount dashboard, CSV). Detail in [vision](docs/vision/vision.md).
 <!-- /factory:slot -->
 
 Tier 0, every session: this file, the active brief's Sprint Goal and today's
@@ -38,7 +39,7 @@ checks.
 | Run a script, read a doc-check finding, unclear term | [scripts reference](docs/process/scripts_reference.md) | [glossary](docs/process/glossary.md) |
 | Doc audit/tidy; skill or routing change | [doc-drift skill](.agents/skills/engagement-rsvp-doc-drift/SKILL.md), `doc_check.py` output | owners its findings name |
 <!-- factory:slot matrix-rows -->
-TODO(bootstrap): ≤2 short rows pointing to owner docs, or none.
+| Guest data, schema, `guest_*` functions | [supabase](docs/data/supabase.md) | [DATA_SAFETY.md](DATA_SAFETY.md) |
 <!-- /factory:slot -->
 
 ## Index
@@ -60,7 +61,8 @@ Docs open with **Owns**/**Read when** (READMEs exempt).
 - `.opencode/`: agent seats + parallel-plan-execution skill.
 - `scripts/`: gate, doc check, backlog scan, commit-body check, branch guard, hooks.
 <!-- factory:slot index -->
-TODO(bootstrap): ≤2 lines of pointers to other paths/docs; facts live in owners.
+- `docs/data/supabase.md` (tables, data classes); `docs/process/project_setup_report.md` (setup record).
+- Event content: `web/content/*.json` (planned).
 <!-- /factory:slot -->
 
 Goals aren't implementation proof. Report inaccessible sources; invent none.
@@ -148,7 +150,8 @@ context budgets.
   otherwise start, verify and stop in ONE tool call with port + tree checks, never
   foreground-block or leave one running ([server modes](docs/process/day_goal_walkthrough.md#server-modes)).
 <!-- factory:slot boundaries -->
-TODO(bootstrap): ≤2-line pointer to boundaries in architecture.md or security doc.
+- Code: [architecture boundaries](docs/architecture/architecture.md#boundaries-and-dependencies); data: [DATA_SAFETY.md](DATA_SAFETY.md).
+- Never commit real guest data, unapproved photos, `.env*` files or Supabase keys; production is admin-only.
 <!-- /factory:slot -->
 
 ## Focused Validation

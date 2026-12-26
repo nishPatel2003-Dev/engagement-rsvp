@@ -2,7 +2,7 @@
 [project]
 slug = "engagement-rsvp"
 name = "engagement-rsvp"
-description = ""
+description = "Mobile-first bilingual (EN/GU) engagement RSVP site: guest RSVP site and admin site with WhatsApp click-to-chat invites"
 
 [team]
 sprint_days = 5
@@ -36,8 +36,8 @@ general = "github-copilot/claude-haiku-5.5"
 
 [security]
 sensitive_data_classes = ["guest PII", "credentials"]
-forbidden_paths = [".env", "*.pem"]
-approval_required = ["cloud writes", "publication", "destructive data ops"]
+forbidden_paths = [".env", "*.pem", "web/.env*", "supabase/.env*"]
+approval_required = ["cloud writes", "publication", "destructive data ops", "production database writes", "migrations to production"]
 
 [modules]
 enabled = ["frontend-design-system", "data-safety"]

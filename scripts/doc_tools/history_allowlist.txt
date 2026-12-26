@@ -2,3 +2,6 @@
 # The regex must fullmatch the whole line. Use an entry only for a marker
 # that stays live (data as_of, a deadline, an open-action contact) and name
 # the reason. Entries that match nothing are reported for deletion.
+docs/vision/vision.md	- \*\*Why now:\*\* the engagement is on 11 Feb 2027 and RSVPs close on 3 Feb 2027\.	live event date and RSVP deadline
+docs/vision/vision.md	\| H1 — First live version \|.*form locked after 3 Feb 2027.*	live RSVP deadline
+docs/process/project_setup_report.md	\| .* \| r\d \| ".*" \| 20\d\d-\d\d-\d\d \|	setup approval record (template Date column)

@@ -33,13 +33,13 @@ files. Report auth failures plainly.
 
 ## 3. Dry-run and cost cap
 
-- Default per-job cost cap: <!-- factory:slot data-cost-cap -->TODO(bootstrap): state the per-job scan/cost cap and the unit it is measured in<!-- /factory:slot -->
+- Default per-job cost cap: <!-- factory:slot data-cost-cap -->not applicable (Supabase free tier has no per-query billing); the cap is zero agent queries against production<!-- /factory:slot -->
 - Every production job runs with the cap set on the job itself, not only checked up
   front.
 - A raised cap or a dated exception needs explicit user approval and is recorded
   below with its basis; the cap value lives only in this section.
 
-<!-- factory:slot data-cap-exceptions -->TODO(bootstrap): list approved dated cap exceptions (scope, value, basis), or write "none".<!-- /factory:slot -->
+<!-- factory:slot data-cap-exceptions -->none<!-- /factory:slot -->
 
 ## 4. Raw data stays in memory
 
@@ -67,12 +67,30 @@ names its scope (objects, dataset or location) and applies only to it; the dry-r
 gate, cost cap and evidence logging apply unchanged to approved writes. Dated
 exceptions live below with their scope.
 
-<!-- factory:slot data-write-exceptions -->TODO(bootstrap): list approved write exceptions (scope, date, who approved), or write "none".<!-- /factory:slot -->
+<!-- factory:slot data-write-exceptions -->none. Any agent write to staging or production needs per-use approval; local Supabase is open for development.<!-- /factory:slot -->
 
 ## 7. Validation commands
 
-<!-- factory:slot data-validation-commands -->TODO(bootstrap): list how to run the data-related tests (offline default, opt-in cloud fixtures) and dry-run a query. Skipped cloud fixtures are not passes.<!-- /factory:slot -->
+<!-- factory:slot data-validation-commands -->
+Planned (once `web/` and `supabase/` exist): `supabase db reset` (local migrations
+and synthetic seed); `supabase test db` (pgTAP tests of row-level security and the
+`guest_*` functions: lockout, deadline, no `side` leak); `npm --prefix web test`.
+Offline against local by default; staging runs are opt-in and a skipped staging run
+is not a pass.
+<!-- /factory:slot -->
 
 ## 8. Confirmed rules by source
 
-<!-- factory:slot data-source-rules -->TODO(bootstrap): per source, the confirmed query rules (filters, keys, caveats) with the date they were verified. Per-source facts beyond rules live in the registry's child docs.<!-- /factory:slot -->
+<!-- factory:slot data-source-rules -->
+- **supabase-production:** agents never query or write it; only admins through the
+  admin site. Real guest data never enters the repo, logs, tests or chat. The admin
+  CSV export is a product feature admins run themselves; agents never produce, open
+  or commit an export. No point-in-time recovery on the free tier: admins download a
+  CSV weekly before the freeze (backup approach to confirm).
+- **supabase-staging:** synthetic data only; agent writes need approval; never copy
+  production data into it.
+- **Both:** service-role keys are never used in the browser or committed; the browser
+  gets only the anon key, limited by row-level security.
+
+Status: proposed; verify once the projects exist.
+<!-- /factory:slot -->
