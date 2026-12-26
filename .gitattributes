@@ -1,0 +1,17 @@
+# LF everywhere: a CRLF checkout (Windows core.autocrlf) breaks bash scripts.
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.j2 text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+scripts/gate text eol=lf
+scripts/hooks/* text eol=lf
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.gif -text
+*.ico -text
+*.pdf -text
+*.zip -text
+*.gz -text

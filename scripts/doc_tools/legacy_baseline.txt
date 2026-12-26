@@ -1,0 +1,9 @@
+# Legacy baseline: files (docs and code) that pre-date the factory install.
+# One line per file, or a trailing-slash dir entry covering everything under it:
+#   relpath<TAB>reason
+# Every doc check except secrets reports a listed file's findings as INFO and
+# counts it in the doc check's "N legacy" total. Lines are written by
+# `factory init` and `factory legacy scan --write` (with user approval) only;
+# migrate a file with the doc-drift skill, then delete its line in that commit.
+# The baseline only shrinks.
+README.md	pre-existing at factory install

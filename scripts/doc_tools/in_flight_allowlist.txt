@@ -1,0 +1,4 @@
+# In-flight allowlist: relpath<TAB>reason.
+# A superpowers file here stays out of archive_layout only while its work is
+# undelivered or its archival awaits approval; name that reason. Entries that
+# match no in-flight file are reported for deletion.

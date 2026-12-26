@@ -1,0 +1,64 @@
+name: engagement-rsvp-commit-bodies
+
+# Enforce the rich commit-body rule (Provenance / Rulings / Evidence; merge,
+# revert, fixup! and squash! commits are exempt inside the checker) on the
+# commits a pull request or push adds. Check-only and offline apart from
+# fetching a force-pushed previous tip by SHA; no secrets are consumed.
+# Runner: replace `ubuntu-latest` with your organisation's approved runner
+# pool when hosted runners are not allowed.
+
+# Pull requests into any branch (main, sprint and day branches), see
+# docs/process/branching.md.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: ['**']
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  commit-bodies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout (full history for the range)
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+
+      - name: Check commit bodies
+        shell: bash
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          # Used only for the one-off fetch below (checkout keeps no credentials).
+          FETCH_TOKEN: ${{ github.token }}
+        run: |
+          zero=0000000000000000000000000000000000000000
+          base="$PR_BASE"
+          if [ -z "$base" ] || [ "$base" = "$zero" ]; then
+            base="$PUSH_BEFORE"
+            # A force-push leaves the previous tip unreferenced, so checkout
+            # did not fetch it; GitHub still serves it by full SHA.
+            if [ -n "$base" ] && [ "$base" != "$zero" ] \
+              && ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+              auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$FETCH_TOKEN" | base64 | tr -d '\n')"
+              if ! git -c "http.extraheader=$auth" fetch --no-tags --quiet origin "$base"; then
+                echo "::error::previous tip $base is unavailable; cannot determine the pushed range"
+                exit 1
+              fi
+            fi
+          fi
+          if [ -z "$base" ] || [ "$base" = "$zero" ]; then
+            echo "::notice::No pull-request or push base on this run; checking HEAD~1 only."
+            base="HEAD~1"
+          fi
+          python3 scripts/check_commit_bodies.py --base "$base" --since-from-config

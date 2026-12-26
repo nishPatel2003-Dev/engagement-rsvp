@@ -1,0 +1,4 @@
+# Prose allowlist: relpath<TAB>regex; a hit is allowed when the
+# relpath equals the hit relpath and the regex fullmatches the hit's
+# comment or docstring text. Stale entries warn. Shrink this list as
+# sweep tasks remove the flagged prose.

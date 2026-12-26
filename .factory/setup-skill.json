@@ -1,0 +1,11 @@
+{
+  "skill": "agentic-factory-setup",
+  "files": {
+    ".agents/skills/agentic-factory-setup/SKILL.md": "b2d756d920092584e3e0833b9abfbb91a960c697f879aed5985d7601a9764b1f",
+    ".agents/skills/agentic-factory-setup/references/factory-toml.md": "6523a88d3a86edc95c663262580ec60aa1b57b5a578048dc43e6803b56fa6e6d",
+    ".agents/skills/agentic-factory-setup/references/handover.md": "7c45fdb17983d6f308315e377dc2e732daf1858e186b8a9ca3d58bcfac0b99e0",
+    ".agents/skills/agentic-factory-setup/references/preflight-recon.md": "fbd8115369d8238fa11e3cc6e2124ebb6f0d0c7c8850b67e1f29f6ba91c253c9",
+    ".agents/skills/agentic-factory-setup/references/questions.md": "3a381492b731fe79f2ea1aca6829a81459b8a5940fbe6bb037cf932c97d5e70d",
+    ".agents/skills/agentic-factory-setup/references/troubleshooting.md": "511aba3c193c5a889f7698abff82c8fd10219bd121b61bd156616ac1574ef242"
+  }
+}

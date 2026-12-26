@@ -1,0 +1,4 @@
+# History-link allowlist: relpath<TAB>regex<TAB>reason.
+# The regex must fullmatch the whole line. A current doc may route into
+# the archive only where the link is provenance rather than the live rule;
+# name that reason. Entries that match nothing are reported for deletion.

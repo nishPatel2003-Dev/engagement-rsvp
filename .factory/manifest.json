@@ -1,0 +1,481 @@
+{
+  "factory_version": "0.4.0",
+  "files": {
+    ".agents/skills/engagement-rsvp-backlog-grooming/SKILL.md": {
+      "class": "framework",
+      "sha256": "0a4d0051feda0475dbd33f66d669257d37d5a9c61c9e7ba66f7bed2f6c3bfc02"
+    },
+    ".agents/skills/engagement-rsvp-backlog-grooming/references/checks.md": {
+      "class": "framework",
+      "sha256": "229ed3810d8e07cda25c245e01c665d9d403494285ad7d206c548c201399b8f4"
+    },
+    ".agents/skills/engagement-rsvp-backlog-items/SKILL.md": {
+      "class": "framework",
+      "sha256": "5fe1106ccd6540de107ccfe9fd9bd08d873ed42dd8e37eaff86256255bb8e7d4"
+    },
+    ".agents/skills/engagement-rsvp-backlog-items/references/row-recipe.md": {
+      "class": "framework",
+      "sha256": "aaa2b09e97d6b7fc47610f1db60a2e31f27129dfb6b8bc35213a5a9f1193e7aa"
+    },
+    ".agents/skills/engagement-rsvp-bootstrap/SKILL.md": {
+      "class": "framework",
+      "sha256": "ba58159b436c8738428d82849cb3976021a5fba99322dbcdd416ee7c7d3f8a8f"
+    },
+    ".agents/skills/engagement-rsvp-bootstrap/references/interview-guide.md": {
+      "class": "framework",
+      "sha256": "ab4688ee561a69b9cfdb1d9e09ebc542cba747812be9d14135dc8dd9b1d4780c"
+    },
+    ".agents/skills/engagement-rsvp-bootstrap/references/recon-checklist.md": {
+      "class": "framework",
+      "sha256": "d7ab05fbf7360b99f53b4fe20c77ec144c2c468ff07b8c0a80f8308edf0f8374"
+    },
+    ".agents/skills/engagement-rsvp-bootstrap/references/setup-report-template.md": {
+      "class": "framework",
+      "sha256": "b7c4b343b179a104de3216f77dd1ac03c504bd2d530d718d0ba028c7ad5b0a4a"
+    },
+    ".agents/skills/engagement-rsvp-day-close/SKILL.md": {
+      "class": "framework",
+      "sha256": "b125f39a0e64c0048b700857bf0a720cdc5c44bef3f46eeaeac6788de4d3e534"
+    },
+    ".agents/skills/engagement-rsvp-day-close/references/close-detail.md": {
+      "class": "framework",
+      "sha256": "1b189101e427e36eea61087c478f968b68a5a56f6679d79e1a64b03353402fe5"
+    },
+    ".agents/skills/engagement-rsvp-doc-drift/SKILL.md": {
+      "class": "framework",
+      "sha256": "d797cac46b288f55ae3e795be3b8430f8ca2cee1dc52b210580917b5bdf3297f"
+    },
+    ".agents/skills/engagement-rsvp-doc-drift/references/archive-and-history.md": {
+      "class": "framework",
+      "sha256": "dca0cb875eeee37a8b795b9e86a68594d399b60f9c397ea1ae9636fb778e10a6"
+    },
+    ".agents/skills/engagement-rsvp-doc-drift/references/contracts.md": {
+      "class": "framework",
+      "sha256": "9fdab84005325c78ec68a9195eacaeadd2c9483d471933ef1b4000219d5c4c54"
+    },
+    ".agents/skills/engagement-rsvp-doc-drift/references/data-corpus.md": {
+      "class": "framework",
+      "sha256": "ce45786b6c973f9e80a8219e9672b6bf8df12c6ba791951dac3d75eb97c6a4d9"
+    },
+    ".agents/skills/engagement-rsvp-doc-drift/references/facts-and-ownership.md": {
+      "class": "framework",
+      "sha256": "9338569a5c70a90aa9a9ef5f08694d87e98fa5129d7760f1a41ed90c031e20ff"
+    },
+    ".agents/skills/engagement-rsvp-doc-drift/references/generated-assets.md": {
+      "class": "framework",
+      "sha256": "fc178ba2e5495bd69eddb80fe9b2e702abeeace2080b29e254353f21710d14b5"
+    },
+    ".agents/skills/engagement-rsvp-doc-drift/references/information-architecture.md": {
+      "class": "framework",
+      "sha256": "c9ad310cc2032bd7003d3d268ccc8f5caac4a0b8d68bca77c00a3a931fadbcbf"
+    },
+    ".agents/skills/engagement-rsvp-doc-drift/references/navigation-and-context.md": {
+      "class": "framework",
+      "sha256": "edbb06311ba69a9864426b6ed49cf116bfbd81b38b4ddc53f5d389b1400cff29"
+    },
+    ".agents/skills/engagement-rsvp-doc-drift/references/report-contract.md": {
+      "class": "framework",
+      "sha256": "8f9e5dd01c05316bea63895f686093d2dd7d773906eaf8bb9c5e594b34feaff4"
+    },
+    ".agents/skills/engagement-rsvp-doc-drift/references/sprint-close.md": {
+      "class": "framework",
+      "sha256": "bc51bd30198b6a94b5e7ab5281dd176edac1e75557ec19e48c1d808eee5e8b28"
+    },
+    ".agents/skills/engagement-rsvp-doc-drift/references/surfaces.md": {
+      "class": "framework",
+      "sha256": "be92d241852fcfd8c42b0048f7b59508a14a314065f9a98514d0bb66f54ec19d"
+    },
+    ".agents/skills/engagement-rsvp-intake/SKILL.md": {
+      "class": "framework",
+      "sha256": "43404b5ba0ab1e699389b4950bbc02408f0d3bd5bf1dcf1d7251e766e8a853dc"
+    },
+    ".agents/skills/engagement-rsvp-intake/references/intake-plan-template.md": {
+      "class": "framework",
+      "sha256": "9ed2f12622a6f618fa3e5dc3c45d7ca9552a975b30a582aa2e04f332a732bec6"
+    },
+    ".agents/skills/engagement-rsvp-intake/references/privacy.md": {
+      "class": "framework",
+      "sha256": "ee042567f5cf68d51aab018d32a05a4ba310fd6a27f21167e23ce668ad30f5a1"
+    },
+    ".agents/skills/engagement-rsvp-intake/references/routing.md": {
+      "class": "framework",
+      "sha256": "24496f4a0dedfa76f8a34c2c4a4de7a58abb509ee06e6cfb28e1d2d322f40911"
+    },
+    ".agents/skills/engagement-rsvp-planning-sprint-day/SKILL.md": {
+      "class": "framework",
+      "sha256": "db82f71001fcb75862ae6cb244ba787459a68df7c43a39e498a120acfe623e26"
+    },
+    ".agents/skills/engagement-rsvp-planning-sprint-day/references/branch-steps.md": {
+      "class": "framework",
+      "sha256": "b268644db09be6916b74402203000486c9db385c08befedff25a74f69ce4b9d8"
+    },
+    ".agents/skills/engagement-rsvp-planning-sprint-day/references/plan-requirements.md": {
+      "class": "framework",
+      "sha256": "225686a56e678796ef46254923c5dc85b4772314394f44250c89d492368d7c55"
+    },
+    ".agents/skills/engagement-rsvp-prompt-handoff/SKILL.md": {
+      "class": "framework",
+      "sha256": "9f6a922f02e175d506fe818bcadab245138e61c6bb3f005cd37860a54e100911"
+    },
+    ".agents/skills/engagement-rsvp-prompt-handoff/references/prompt-guide.md": {
+      "class": "framework",
+      "sha256": "f02967c23284e31069b429789507ef74884a94314d9f44bea1ea45e21ad6fc75"
+    },
+    ".agents/skills/engagement-rsvp-sprint-close/SKILL.md": {
+      "class": "framework",
+      "sha256": "4995b02dc14abe2ae9d848f79ff0382f4e69b1a5bdb94f56cf03f162837a2a92"
+    },
+    ".agents/skills/engagement-rsvp-sprint-close/references/close-detail.md": {
+      "class": "framework",
+      "sha256": "dd043fb85ecca1f7c6ed08e3819a5bacf219874aac8510061d303f6bef489b58"
+    },
+    ".agents/skills/engagement-rsvp-team-change/SKILL.md": {
+      "class": "framework",
+      "sha256": "067b7cc7728053b9461bc50fb3d917b912b14836bfe36e3f16d24363bf73143a"
+    },
+    ".github/copilot-instructions.md": {
+      "class": "framework",
+      "sha256": "48dd3d92eb42886b3b829f0f6fa399de5cd94c5168c4a3c2f00d0f1a324e28ec"
+    },
+    ".github/workflows/engagement-rsvp-commit-bodies.yml": {
+      "class": "project",
+      "sha256": "c09c156e89efc63f7da46e01e9e8f50e4cec865098dd91f294caad967b88a113"
+    },
+    ".github/workflows/engagement-rsvp-gate-fast.yml": {
+      "class": "project",
+      "sha256": "875b8f4dd23a3d10c944343841e978943383d674a0db5285d657b98510e8f0ae"
+    },
+    ".opencode/agent/coder-lite.md": {
+      "class": "framework",
+      "sha256": "ab79bbaf2259c116f743bdaf331579fdef5f6b30c3f4b95ed32966f8911a95b2"
+    },
+    ".opencode/agent/coder-strong.md": {
+      "class": "framework",
+      "sha256": "1d81630037befcd408ebbf94fe94a36014cfb491d983ec50dca5d87d5c28719a"
+    },
+    ".opencode/agent/coder.md": {
+      "class": "framework",
+      "sha256": "51213c6f9eeee4422b229fe681a05046953ac261a295af042bc7a41234c65f60"
+    },
+    ".opencode/agent/general.md": {
+      "class": "framework",
+      "sha256": "5a999b924432fc590aa5f8d9438ae49b026f22b8fa28d2e83176fd3e7addb041"
+    },
+    ".opencode/agent/researcher.md": {
+      "class": "framework",
+      "sha256": "f58510069f77be02b181dada155f8539f01fe6416f1f5bece75e7ffc64480c6c"
+    },
+    ".opencode/agent/reviewer-lite.md": {
+      "class": "framework",
+      "sha256": "c8997c3f2d6d4ed6b3f7d133a3d1f3e34c5100e18fa00d9a89ceb47dcb6411b3"
+    },
+    ".opencode/agent/reviewer-strong.md": {
+      "class": "framework",
+      "sha256": "b2b71450f9a641bba53534b145d592f22f78a93c935703128c3500a6e731db40"
+    },
+    ".opencode/agent/reviewer.md": {
+      "class": "framework",
+      "sha256": "f3f355dfeb7507cc1a9217e5033b9ee4f2fff584e90b4820f80d21bb5d891260"
+    },
+    ".opencode/skill/parallel-plan-execution/SKILL.md": {
+      "class": "framework",
+      "sha256": "217f60c400e9615b8264c57d42e22c504de6bcdac2f09d66d0889ee4271ca7af"
+    },
+    ".opencode/skill/parallel-plan-execution/references/superpowers-lookup.md": {
+      "class": "framework",
+      "sha256": "8c545adb340014204e121e9f3cd18e30b8ea3eea3db46731a8855243c3a3ecf2"
+    },
+    "AGENTS.md": {
+      "class": "templated",
+      "sha256": "48b2571b8fc4ccad72a02776e16d1d3e4395daa9f0ee928687d3d9e2f0e6ea59"
+    },
+    "DATA_SAFETY.md": {
+      "class": "templated",
+      "sha256": "47bf9ad3f8bb8a6ef6948c630cc22be3f7dd49e070b724af7f66952165eb85b8"
+    },
+    "README.md": {
+      "class": "adopted",
+      "sha256": "768cf9b53b26833c9d11ddfe18cb6e4d29bcd9278b6bcfc776f5666273933834"
+    },
+    "archive/README.md": {
+      "class": "project",
+      "sha256": "2f96cb4699c43aa7c57cf83e5654e26c672d90a831a4bff31247d5e3d980c144"
+    },
+    "archive/path_map.tsv": {
+      "class": "project",
+      "sha256": "ee43136c32d6d68ecc4abbcbd0ccde0d662e60c5d66ab672f1c53c299b17b192"
+    },
+    "docs/architecture/architecture.md": {
+      "class": "project",
+      "sha256": "e3c40a2293260483bcccb71bff17068fa7f8ad8f7ddaa9edbce47f441e8323c5"
+    },
+    "docs/architecture/design-system.md": {
+      "class": "templated",
+      "sha256": "b35e35304f4b74ea0c86c17aa4ea28e7d6e30bdd3e2178bffbc52bb90c463cee"
+    },
+    "docs/data/data_sources.md": {
+      "class": "project",
+      "sha256": "520e7f1a43cb76578961f674aabb91116386be784d6cdb49badc99c31a2a8c33"
+    },
+    "docs/operations/environments.md": {
+      "class": "project",
+      "sha256": "63935b037816eab4018908736e1be1d6660133afd5fe9b88d65dc2c91e82623c"
+    },
+    "docs/process/agentic_development_overview.md": {
+      "class": "framework",
+      "sha256": "14bd88d475ce3f3dd666637814e5983511f7bf657f6abbb903b090dc34f1deb5"
+    },
+    "docs/process/backlog.md": {
+      "class": "project",
+      "sha256": "1f33e3bbd1fd7a61cb7e50a9ffd19211d50543b153dcc4c3cc2ae0f09c3c575d"
+    },
+    "docs/process/branching.md": {
+      "class": "framework",
+      "sha256": "34a2af3dc1f4e68ab61647f12538e4b499ab676902456a248a6c97425299d417"
+    },
+    "docs/process/day_goal_walkthrough.md": {
+      "class": "templated",
+      "sha256": "5ee63937039259ffd51b67d2e560dadd08b1b8f513bd97cb549f9db10ad2e51b"
+    },
+    "docs/process/glossary.md": {
+      "class": "framework",
+      "sha256": "924417c212b87be01d260e5bfc2295d5440fc0e664430e5d32f99c5f287ec286"
+    },
+    "docs/process/scripts_reference.md": {
+      "class": "framework",
+      "sha256": "3b70003bf976187920812bc1a4e5e0592408e54838d71c8248f2e7f9b7105177"
+    },
+    "docs/process/security_and_compliance.md": {
+      "class": "templated",
+      "sha256": "3a6ecb70314e8bad265aefaaf33c9c5ed5f7f6f652f20dd07f34b3e6867f311d"
+    },
+    "docs/process/sprint_workflow.md": {
+      "class": "framework",
+      "sha256": "0a770aada5525dbf31738466345541061ef0e9a8974fde9e6f243bf41938fdbe"
+    },
+    "docs/process/sprint_workflow_reference.md": {
+      "class": "framework",
+      "sha256": "98785961e6cb652181f2d0600fe04197aa9eed49fe3c30e7750f11fb0ec776b6"
+    },
+    "docs/process/sprint_workflow_templates.md": {
+      "class": "framework",
+      "sha256": "786bfba1f390bacfb915cf273128f724ef8364dbd4df3deac3d663111669c45c"
+    },
+    "docs/sprint01/days/README.md": {
+      "class": "project",
+      "sha256": "c49054f1a87bdc5f613fe65c65df81dcdae5c62b9f786cb6e6b6273392abc03b"
+    },
+    "docs/sprint01/sprint01_brief.md": {
+      "class": "project",
+      "sha256": "e0ac42bfc96d7b830edc43481e3b1d7356cbc523ad8ab4f816c896a8ef443bb4"
+    },
+    "docs/sprint01/sprint01_log.md": {
+      "class": "project",
+      "sha256": "727cdb5a830c991b629df49157e1b8dd6564eefda556716868b53171de6bdeea"
+    },
+    "docs/superpowers/README.md": {
+      "class": "project",
+      "sha256": "803fc5c94c8fdc44d397fcfa660014e9504553e8c3fc2a2e78699c73b632fa77"
+    },
+    "docs/vision/vision.md": {
+      "class": "project",
+      "sha256": "71491c8cb7df57fbebf6a1fd9b31151cefd340946b8f61c5fddb8abf3e907071"
+    },
+    "factory.toml": {
+      "class": "project",
+      "sha256": "d44e7b2f5446e47b139c3d8c9e0e5b2d7ad19bb86fe1d4f44004bc9565ac7766"
+    },
+    "scripts/backlog_scan.py": {
+      "class": "framework",
+      "sha256": "492a09f8a2de27b8cc292604b179c062ac8d2a07cff81226ad0feae92ec0f374"
+    },
+    "scripts/branch_guard.py": {
+      "class": "framework",
+      "sha256": "bb1b07a83ca29bff3226a242d0a864b85ac1f13810c1fb65ed5bdf43905fa1d3"
+    },
+    "scripts/check_commit_bodies.py": {
+      "class": "framework",
+      "sha256": "6a7fa508b9afc6dd220e67527a90bda330e57f3e3cbecc041dad630ccf7dd9cf"
+    },
+    "scripts/doc_check.py": {
+      "class": "framework",
+      "sha256": "2617fa4e56b0908d720988d6e96b7fa85b61054e1acd57e5c5fe869901c7ad31"
+    },
+    "scripts/doc_tools/__init__.py": {
+      "class": "framework",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scripts/doc_tools/allowlist.py": {
+      "class": "framework",
+      "sha256": "17f6bd2a2fc718105eecda158e39e67be01bae468bedb28717b2ec6e57cedc51"
+    },
+    "scripts/doc_tools/archive.py": {
+      "class": "framework",
+      "sha256": "9f708b822008c5c0a0324d265d8bb893e52e4881df459f10770c912e9deea6a6"
+    },
+    "scripts/doc_tools/archive_inbound_links_allowlist.txt": {
+      "class": "project",
+      "sha256": "ae3db5af72862cded4169ef4ac9d284bd5a4ce175ce2a48af8ead59640fda147"
+    },
+    "scripts/doc_tools/archive_link_targets_allowlist.txt": {
+      "class": "project",
+      "sha256": "925a2ddbc86a1b5a1a8d39efff3bb25de11ef5b4fe4ed3f7889b4e3daa899f70"
+    },
+    "scripts/doc_tools/backlog.py": {
+      "class": "framework",
+      "sha256": "7c54cb4287d1a63af713b11e59b3a0ea87e32bf05405a5a954f3e69dd8dd6b73"
+    },
+    "scripts/doc_tools/baseline.py": {
+      "class": "framework",
+      "sha256": "f24f82bb9ab88920b45ec15d9804a7291a8ec199da92a4fd33ee7fee9b43f365"
+    },
+    "scripts/doc_tools/budgets.py": {
+      "class": "framework",
+      "sha256": "fa548ad3216e7cd01a459d6be2b6925c5b5d86eba0cbb39dbc51eb1d6fa32cf2"
+    },
+    "scripts/doc_tools/config.py": {
+      "class": "framework",
+      "sha256": "908ac7ddd47f445884473fa8c992ea05221005650c075c4eb3c3ef338fbb5af2"
+    },
+    "scripts/doc_tools/consistency.py": {
+      "class": "framework",
+      "sha256": "0d78b92295a336bcddb94af7e1e16034110c73295ed6a807714abd2b02226b30"
+    },
+    "scripts/doc_tools/data_corpus.py": {
+      "class": "framework",
+      "sha256": "6ad734815d4b3a9618067e4620ee4ee3a724f005cd9f82857c014fa2a37ce224"
+    },
+    "scripts/doc_tools/filler.py": {
+      "class": "framework",
+      "sha256": "b1383ea48e3f767ade03cf67fb972135258c6c6e8239f6e7afb9c0bab1dc70c7"
+    },
+    "scripts/doc_tools/findings.py": {
+      "class": "framework",
+      "sha256": "7ee71cb0239dbcfe08b48ed35dc849e6e22b68296e49bf69bea4b731098f8b3d"
+    },
+    "scripts/doc_tools/headers.py": {
+      "class": "framework",
+      "sha256": "0b6d59b8ac0db8fe98c57938d092617b20bca1c23738a7319feb1d5a3f97b971"
+    },
+    "scripts/doc_tools/history_allowlist.txt": {
+      "class": "project",
+      "sha256": "fb8be6e375866ae5834adddafe61d73bab7091127bb27c42951e526caa214174"
+    },
+    "scripts/doc_tools/history_markers.py": {
+      "class": "framework",
+      "sha256": "daa8fdfee3c4688b433395eeb2a3714b9b63e18d2a41edfd8cad4a4092f8a927"
+    },
+    "scripts/doc_tools/in_flight_allowlist.txt": {
+      "class": "project",
+      "sha256": "03441c260b778a7997ee6c93467b749c6cb6e38d26247060854f92db3eb7b777"
+    },
+    "scripts/doc_tools/layout.py": {
+      "class": "framework",
+      "sha256": "148826198c34910400fa54d7594253e6b77473f7257aac5c8957336dbd7c36d5"
+    },
+    "scripts/doc_tools/legacy_baseline.txt": {
+      "class": "project",
+      "sha256": "477b029062555f6c9a9624d4d4ec08cda74899dcc4eacfd5ac3e0fd6ba4730d2"
+    },
+    "scripts/doc_tools/links.py": {
+      "class": "framework",
+      "sha256": "79d985422bbf05f6464ace9c23e2e1b12c0e9f565fd13847652ea69aca17b603"
+    },
+    "scripts/doc_tools/navigation.py": {
+      "class": "framework",
+      "sha256": "82d51c51e33b7ba22f3b3468516e5fa7f0a6ad5d0c7c93deb4cbf390c2cd2e83"
+    },
+    "scripts/doc_tools/people.txt": {
+      "class": "templated",
+      "sha256": "e0ab1076129d0fc107beabd7670c3553d4748e3a4c2da58f9d9ddc9114b698ab"
+    },
+    "scripts/doc_tools/policy.py": {
+      "class": "framework",
+      "sha256": "9a5d0ace61552e5fb37f8efab9028561324ef3cb3d847c8ed1599591a109e004"
+    },
+    "scripts/doc_tools/prose.py": {
+      "class": "framework",
+      "sha256": "85deb205ab812eef78c7e37b887c12e8d05009be080d98f238bf3c8d9f84f63b"
+    },
+    "scripts/doc_tools/prose_allowlist.txt": {
+      "class": "project",
+      "sha256": "ccd7ec6267a897e0b68da724904795d0aa3065e702f36320fe5f572f1930e741"
+    },
+    "scripts/doc_tools/ratchet.py": {
+      "class": "framework",
+      "sha256": "b4953669fe1410fd029c872acd99b5f1f0b60ca896b99e843307db41d35234a0"
+    },
+    "scripts/doc_tools/required_docs.py": {
+      "class": "framework",
+      "sha256": "ea51a5331ed6ce9646b63989bef39077f61981f4cb81b5a1b21dd99c2aec2de6"
+    },
+    "scripts/doc_tools/scope.py": {
+      "class": "framework",
+      "sha256": "8de38198b4670c622a5bfed39771f60bb6212c81094f4c4d278d263834ebc76a"
+    },
+    "scripts/doc_tools/secrets.py": {
+      "class": "framework",
+      "sha256": "532513150cefa40cab0ad7685cbcde37a18606ef544a1378e0a5c95b4fd02a03"
+    },
+    "scripts/doc_tools/secrets_allowlist.txt": {
+      "class": "project",
+      "sha256": "8e3b8fd8e255ede4781a6a9657a8d8c764440c99032f321dd2a1c1d5c2f227fe"
+    },
+    "scripts/doc_tools/skills.py": {
+      "class": "framework",
+      "sha256": "145264c8e0b47c1e6b9f0cd4849789d31394bc196e6b3167ca4a27253093e626"
+    },
+    "scripts/doc_tools/slots.py": {
+      "class": "framework",
+      "sha256": "19bbf08e1830ee9dab7ea57326dd661896a8c6c4bd7f488370f940ea68670e75"
+    },
+    "scripts/doc_tools/sprint_refs.py": {
+      "class": "framework",
+      "sha256": "4ed332fbd760e4b6d9b9189461cbdd9268454bb703b592d2a488a955a6406171"
+    },
+    "scripts/doc_tools/sprint_refs_allowlist.txt": {
+      "class": "project",
+      "sha256": "7d03e4358fccc5b0bafe00d3f5242571d647973bc49c949491979f692c2743f5"
+    },
+    "scripts/doc_tools/sprint_team.py": {
+      "class": "framework",
+      "sha256": "47052c7233fb4babb2412db29d2251a4876f3f851398b529cc396fd6ab8048a9"
+    },
+    "scripts/doc_tools/table_integrity.py": {
+      "class": "framework",
+      "sha256": "4a18d3820a37ea83528b3ec49afa092678cf73b51fb1c98ff2e939bd0cc84216"
+    },
+    "scripts/gate": {
+      "class": "framework",
+      "sha256": "7ed2f6f21370c7951ae4b1e8bb35add51a6de4825556aa1fcdcfaed9d6d78644"
+    },
+    "scripts/gate.py": {
+      "class": "framework",
+      "sha256": "0f26e579815818ac0a4ad60b65648c218896d2fc20c3e68d285e513e70ea87b6"
+    },
+    "scripts/gate_cache.py": {
+      "class": "framework",
+      "sha256": "a506f34a9ccfaf9d2dd1efd706193a4d236bf8c0268d5c3fe824b374336ed3b8"
+    },
+    "scripts/gate_common.py": {
+      "class": "framework",
+      "sha256": "af55c64564e4a3fab0fdd218e3f7f2e861e458f9666f9d3f00b9539e4bdf6b60"
+    },
+    "scripts/hooks/pre-push": {
+      "class": "framework",
+      "sha256": "e3834d3104f1c3f0eb88d1bea59344030390fa5385a76950a1e3d6311e20f2ea"
+    },
+    "scripts/lane_bootstrap.py": {
+      "class": "framework",
+      "sha256": "b2f090365ddaaf4863cdf39086bf6985143a1d8597d06a2406eb91eb4bdedd5e"
+    },
+    "scripts/move_paths.py": {
+      "class": "framework",
+      "sha256": "998486e6aba144927c56680cfa1a933fa5bbdc033a0d49dbf6cf5df65249ccdf"
+    },
+    "scripts/unittest_skips.py": {
+      "class": "framework",
+      "sha256": "c3c0b40c4b5d3de7ea042e1987107fba9fb66b7f91181a71396cc44e3d500d88"
+    }
+  }
+}

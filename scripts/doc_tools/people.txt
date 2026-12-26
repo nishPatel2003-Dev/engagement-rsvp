@@ -1,0 +1,6 @@
+# People roster for the history_markers check: one name per line.
+# A name present in current docs is flagged wherever it appears outside an
+# allowlisted line. Product and team names stay out of this list. The
+# [[team.contributors]] names in factory.toml are always included by the
+# check; add further names (stakeholders, first names) below.
+Nishal Patel

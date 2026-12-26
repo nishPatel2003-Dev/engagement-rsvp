@@ -1,0 +1,90 @@
+name: engagement-rsvp-gate-fast
+
+# The offline fast gate on pull requests and pushes: `scripts/gate.py --fast`
+# runs the built-in steps (commit-bodies, secrets, doc-check, skip-report) and
+# every `[[gate.steps]]` entry marked `fast = true` in factory.toml. Check-only:
+# no step here deploys, publishes or writes to a cloud resource, no secrets
+# are consumed and no live services are reached. The local gate owns the step
+# list; this file only provides the runner.
+#
+# A CI run is never day-close evidence (the close sequence runs `scripts/gate`
+# in the primary checkout). INCOMPLETE (exit 3: a skipped step or test) fails
+# the job, because a skip is never a pass.
+#
+# Runner: replace `ubuntu-latest` with your organisation's approved runner
+# pool when hosted runners cannot reach its registries.
+
+# Pull requests into any branch (main, sprint and day branches), see
+# docs/process/branching.md.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: ['**']
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  gate-fast:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: engagement-rsvp-gate-fast-${{ github.ref }}
+      cancel-in-progress: false
+    timeout-minutes: 20
+    env:
+      GATE_NO_CACHE: '1'
+    steps:
+      - name: Checkout (full history for the commit-body range)
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+
+      - name: Resolve the commit-body base
+        shell: bash
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          # Used only for the one-off fetch below (checkout keeps no credentials).
+          FETCH_TOKEN: ${{ github.token }}
+        # The commit-body range base, the same as the commit-bodies workflow:
+        # the pull-request base, else the previous push tip (fetched by SHA
+        # after a force-push, or the job fails), else HEAD~1 (announced).
+        run: |
+          zero=0000000000000000000000000000000000000000
+          base="$PR_BASE"
+          if [ -z "$base" ] || [ "$base" = "$zero" ]; then
+            base="$PUSH_BEFORE"
+            if [ -n "$base" ] && [ "$base" != "$zero" ] \
+              && ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+              auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$FETCH_TOKEN" | base64 | tr -d '\n')"
+              if ! git -c "http.extraheader=$auth" fetch --no-tags --quiet origin "$base"; then
+                echo "::error::previous tip $base is unavailable; cannot determine the pushed range"
+                exit 1
+              fi
+            fi
+          fi
+          if [ -z "$base" ] || [ "$base" = "$zero" ]; then
+            echo "::notice::No pull-request or push base on this run; checking HEAD~1 only."
+            base="HEAD~1"
+          fi
+          echo "GATE_COMMIT_BASE=$base" >> "$GITHUB_ENV"
+
+      # Shared-file rule on pull requests from person branches
+      # (sprint-NN-day-DD-<handle>); any other head branch is a no-op.
+      - name: Branch check (person-branch pull requests)
+        if: github.event_name == 'pull_request'
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 scripts/branch_guard.py check --branch "$HEAD_REF" --base "origin/$BASE_REF"
+
+      # The token stays in the step above: no project step sees it.
+      - name: Fast gate
+        run: python3 scripts/gate.py --fast

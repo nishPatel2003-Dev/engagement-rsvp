@@ -1,0 +1,23 @@
+{
+  "tag": "v7.1.0",
+  "sha": "522986dabe61efd8bee711a6ffe30df679cf6195",
+  "source": "https://github.com/obra/superpowers/archive/refs/tags/v7.1.0.tar.gz",
+  "skills": [
+    "brainstorming",
+    "diagnosing-superpowers",
+    "dispatching-parallel-agents",
+    "executing-plans",
+    "finishing-a-development-branch",
+    "receiving-code-review",
+    "requesting-code-review",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "test-driven-development",
+    "using-git-worktrees",
+    "using-superpowers",
+    "verification-before-completion",
+    "writing-plans",
+    "writing-skills"
+  ],
+  "synced_at": "2026-12-26T22:14:06+00:00"
+}

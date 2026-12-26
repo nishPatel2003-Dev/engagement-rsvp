@@ -1,0 +1,6 @@
+# Sprint-reference allowlist: relpath<TAB>regex<TAB>reason.
+# The regex must fullmatch the whole line. Use an entry only for an external
+# identifier whose name changes cloud or recorded state (a table, partition
+# label or run id), or for a test fixture carrying a sprint-shaped doc path or
+# content under test, and name the reason. Entries that match nothing are
+# reported for deletion.

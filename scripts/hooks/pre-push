@@ -1,0 +1,23 @@
+#!/bin/sh
+# Opt-in pre-push hook. Install once per clone:
+#   git config core.hooksPath scripts/hooks
+# 1. Branch guard (scripts/branch_guard.py): refuses pushes to main while a sprint
+#    is open (an unmerged sprint branch on the remote), and to sprint and day
+#    branches unless pushed by a `factory branch` command; person branches push
+#    freely (docs/process/branching.md).
+# 2. Commit bodies: blocks a push whose new commits lack the rich commit body
+#    (docs/process/sprint_workflow_templates.md#commits). Commits before
+#    factory.toml [commits] since are exempt (adoption mid-history).
+# Convention strength: `git push --no-verify` skips both; branch protection on
+# GitHub is the real guard.
+root=$(git rev-parse --show-toplevel) || exit 1
+input=$(cat)
+for py in python3 python; do
+    if "$py" -c "import sys; sys.exit(sys.version_info < (3, 11))" >/dev/null 2>&1; then
+        printf '%s\n' "$input" | "$py" "$root/scripts/branch_guard.py" pre-push "$@" || exit 1
+        printf '%s\n' "$input" | "$py" "$root/scripts/check_commit_bodies.py" --pre-push --since-from-config
+        exit $?
+    fi
+done
+echo "pre-push: no Python 3.11+ found; branch guard and commit-body check cannot run (bypass: git push --no-verify)" >&2
+exit 1

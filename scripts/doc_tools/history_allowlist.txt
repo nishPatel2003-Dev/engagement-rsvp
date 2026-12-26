@@ -1,0 +1,4 @@
+# History allowlist: relpath<TAB>regex<TAB>reason.
+# The regex must fullmatch the whole line. Use an entry only for a marker
+# that stays live (data as_of, a deadline, an open-action contact) and name
+# the reason. Entries that match nothing are reported for deletion.

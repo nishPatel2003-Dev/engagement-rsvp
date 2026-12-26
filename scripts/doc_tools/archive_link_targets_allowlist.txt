@@ -1,0 +1,5 @@
+# Archived-link allowlist: relpath<TAB>regex<TAB>reason. The regex must
+# fullmatch the whole line. Archived history keeps the links it was written
+# with; a link that cannot resolve records that fact and names why, instead
+# of rewriting the history. Entries that match nothing are reported for
+# deletion.
