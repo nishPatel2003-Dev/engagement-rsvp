@@ -1,6 +1,6 @@
 {
   "meta": { "placeholder": true },
-  "lang": { "en": "EN", "gu": "ગુજ" },
+  "lang": { "label": "Language", "en": "EN", "gu": "ગુજ" },
   "guest": {
     "title": "Placeholder title",
     "subtitle": "Placeholder subtitle"

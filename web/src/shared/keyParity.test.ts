@@ -23,6 +23,10 @@ describe('keyParity', () => {
     expect(keyParity({ a: { b: { c: 1, d: 2 } } }, { a: { b: { c: 1 } } }).missingInB).toEqual(['a.b.d'])
   })
 
+  it('treats an empty object as a leaf path', () => {
+    expect(keyParity({ a: {} }, {}).missingInB).toEqual(['a'])
+  })
+
   it('has identical keys in en.json and gu.json', () => {
     expect(keyParity(en, gu)).toEqual({ missingInA: [], missingInB: [] })
   })

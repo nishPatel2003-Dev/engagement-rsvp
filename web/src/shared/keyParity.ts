@@ -10,16 +10,19 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function leafPaths(value: object, prefix = ''): string[] {
   return Object.entries(value).flatMap(([key, child]) => {
     const path = prefix ? `${prefix}.${key}` : key
-    return isRecord(child) ? leafPaths(child, path) : [path]
+    return isRecord(child) && Object.keys(child).length > 0 ? leafPaths(child, path) : [path]
   })
+}
+
+function hasPath(paths: string[], path: string): boolean {
+  return paths.some((candidate) => candidate === path || candidate.startsWith(`${path}.`))
 }
 
 export function keyParity(a: object, b: object): KeyParity {
   const pathsA = leafPaths(a)
-  const pathsB = new Set(leafPaths(b))
-  const setA = new Set(pathsA)
+  const pathsB = leafPaths(b)
   return {
-    missingInA: [...pathsB].filter((path) => !setA.has(path)),
-    missingInB: pathsA.filter((path) => !pathsB.has(path)),
+    missingInA: pathsB.filter((path) => !hasPath(pathsA, path)),
+    missingInB: pathsA.filter((path) => !hasPath(pathsB, path)),
   }
 }

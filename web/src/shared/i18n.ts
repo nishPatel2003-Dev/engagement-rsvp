@@ -12,8 +12,20 @@ function isLanguage(value: string | null): value is Language {
 }
 
 function storedLanguage(): Language {
-  const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY)
-  return isLanguage(stored) ? stored : 'en'
+  try {
+    const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY)
+    return isLanguage(stored) ? stored : 'en'
+  } catch {
+    return 'en'
+  }
+}
+
+function storeLanguage(language: string): void {
+  try {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
+  } catch {
+    // Storage unavailable (private mode, quota): the choice just isn't remembered.
+  }
 }
 
 export function initI18n(): i18n {
@@ -28,7 +40,7 @@ export function initI18n(): i18n {
   })
   document.documentElement.lang = instance.language
   instance.on('languageChanged', (language) => {
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
+    storeLanguage(language)
     document.documentElement.lang = language
   })
   return instance

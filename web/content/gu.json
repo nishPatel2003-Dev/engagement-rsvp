@@ -1,6 +1,6 @@
 {
   "meta": { "placeholder": true },
-  "lang": { "en": "EN", "gu": "ગુજ" },
+  "lang": { "label": "ભાષા", "en": "EN", "gu": "ગુજ" },
   "guest": {
     "title": "પ્લેસહોલ્ડર શીર્ષક",
     "subtitle": "પ્લેસહોલ્ડર ઉપશીર્ષક"
