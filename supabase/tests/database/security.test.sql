@@ -29,6 +29,7 @@ select ok(
        or has_table_privilege('authenticated', 'public.' || t, 'references')),
   'authenticated lacks truncate, trigger, references on existing tables');
 
+-- Covers objects created by postgres (the migration role) only; supabase_admin's default ACL is unchanged.
 create table public.zz_probe (id int);
 select ok(not has_table_privilege('anon', 'public.zz_probe', 'select'), 'new table: anon has no select');
 select ok(not has_table_privilege('authenticated', 'public.zz_probe', 'truncate'), 'new table: authenticated has no truncate');
