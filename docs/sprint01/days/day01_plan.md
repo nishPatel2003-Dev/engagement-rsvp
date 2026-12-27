@@ -60,14 +60,14 @@ B-001. Owner nishPatel2003-Dev. Prerequisite: none. Effort: about 2 h (uncertain
 **Interfaces:**
 - Produces: `App` (default export, wraps `BrowserRouter`); routes `/` → `GuestApp`, `/admin/*` → `AdminApp`, both `React.lazy`; npm scripts `test` = `vitest run`, `lint` = `eslint . && tsc -b --noEmit`, `build` = `tsc -b && vite build`, `e2e` = `playwright test`.
 
-- [ ] **Step 1: Scaffold** with the Vite `react-ts` template; install `react-router`, dev deps `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom`, `eslint-plugin-react-hooks`, `typescript-eslint`.
-- [ ] **Step 2: Write failing tests** in `App.test.tsx`: `renders guest area at /` (finds `data-testid="guest-app"`); `renders admin area at /admin/households` (finds `data-testid="admin-app"`). Use `MemoryRouter` via an exported `AppRoutes` component.
-- [ ] **Step 3: Run** `npm --prefix web test` — expected FAIL (components missing).
-- [ ] **Step 4: Implement** `AppRoutes`, `GuestApp`, `AdminApp` (placeholder bodies with the test ids; no visible copy beyond what T2 converts to keys — use `null`-text placeholders today).
-- [ ] **Step 5: Lint rule** — `no-restricted-imports` patterns: files in `src/guest/**` may not import `**/admin/**`; `src/admin/**` may not import `**/guest/**`. Prove it: a temporary import makes `npm --prefix web run lint` fail; remove it.
-- [ ] **Step 6: Run** `npm --prefix web test`, `run lint`, `run build` — all PASS; `dist/` contains separate chunks for guest and admin.
-- [ ] **Step 7: toml r3** — add `[[units]]` `name = "web"`, `path = "web"`, `test = "npm --prefix web test"`, `lint = "npm --prefix web run lint"`; `[[gate.steps]]` `web-test` (`npm --prefix web test`, fast), `web-lint` (`npm --prefix web run lint`, fast), `web-build` (`npm --prefix web run build`, `timeout_seconds = 300`). Run `scripts/gate --only web-test,web-lint,web-build` — expected GREEN.
-- [ ] **Step 8: Commit** `feat(web): scaffold app, routes, lint boundary and gate steps` with Provenance (B-001, day 01 plan T1), Rulings, Evidence (test/lint/build/gate output); ticks staged.
+- [x] **Step 1: Scaffold** with the Vite `react-ts` template; install `react-router`, dev deps `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom`, `eslint-plugin-react-hooks`, `typescript-eslint`.
+- [x] **Step 2: Write failing tests** in `App.test.tsx`: `renders guest area at /` (finds `data-testid="guest-app"`); `renders admin area at /admin/households` (finds `data-testid="admin-app"`). Use `MemoryRouter` via an exported `AppRoutes` component.
+- [x] **Step 3: Run** `npm --prefix web test` — expected FAIL (components missing).
+- [x] **Step 4: Implement** `AppRoutes`, `GuestApp`, `AdminApp` (placeholder bodies with the test ids; no visible copy beyond what T2 converts to keys — use `null`-text placeholders today).
+- [x] **Step 5: Lint rule** — `no-restricted-imports` patterns: files in `src/guest/**` may not import `**/admin/**`; `src/admin/**` may not import `**/guest/**`. Prove it: a temporary import makes `npm --prefix web run lint` fail; remove it.
+- [x] **Step 6: Run** `npm --prefix web test`, `run lint`, `run build` — all PASS; `dist/` contains separate chunks for guest and admin.
+- [x] **Step 7: toml r3** — add `[[units]]` `name = "web"`, `path = "web"`, `test = "npm --prefix web test"`, `lint = "npm --prefix web run lint"`; `[[gate.steps]]` `web-test` (`npm --prefix web test`, fast), `web-lint` (`npm --prefix web run lint`, fast), `web-build` (`npm --prefix web run build`, `timeout_seconds = 300`). Run `scripts/gate --only web-test,web-lint,web-build` — expected GREEN.
+- [x] **Step 8: Commit** `feat(web): scaffold app, routes, lint boundary and gate steps` with Provenance (B-001, day 01 plan T1), Rulings, Evidence (test/lint/build/gate output); ticks staged.
 
 ### Task 2: Bilingual content, toggle, parity, phone smoke
 
@@ -82,12 +82,12 @@ B-003. Owner nishPatel2003-Dev. Prerequisite: T1 merged on the person branch. Ef
 - Consumes: `AppRoutes`, `GuestApp`, `AdminApp` from T1.
 - Produces: `keyParity(a: object, b: object): { missingInA: string[]; missingInB: string[] }` (dotted paths, recursive); `initI18n(): i18n` with languages `en`, `gu`, storage key `rsvp.lang`, fallback `en`; `LanguageToggle` (buttons labelled from keys `lang.en` / `lang.gu`, `aria-pressed` on the active one); `event.json` shape `{ "eventDate": "2027-02-11", "rsvpDeadline": "2027-02-03", "city": "Surat, Gujarat", "venue": null, "address": null, "time": null }`.
 
-- [ ] **Step 1: Failing tests** — `keyParity` returns `missingInB: ["guest.title"]` for `{guest:{title:"x"}}` vs `{guest:{}}`; returns empty arrays for identical nested shapes; `en.json` vs `gu.json` parity is empty (real files). `LanguageToggle`: clicking `gu` changes `guest.title` text and sets `localStorage["rsvp.lang"] = "gu"` and `document.documentElement.lang = "gu"`; a stored `fr` falls back to `en`.
-- [ ] **Step 2: Run** `npm --prefix web test` — expected FAIL.
-- [ ] **Step 3: Implement** content files (keys: `meta.placeholder`, `lang.en`, `lang.gu`, `guest.title`, `guest.subtitle`, `admin.title`; Gujarati values are filler), `keyParity`, `initI18n`, `LanguageToggle`; render toggle and `guest.title` in `GuestApp`, `admin.title` in `AdminApp`.
-- [ ] **Step 4: Run** `npm --prefix web test` and `run lint` — PASS.
-- [ ] **Step 5: Phone smoke** — install `@playwright/test`, `npx --prefix web playwright install chromium`; `playwright.config.ts` project `phone` 360×740 with `webServer` running `vite preview` on a fixed free port; `language.spec.ts`: load `/`, read `guest.title`, click ગુજ, text differs, reload keeps Gujarati, `scrollWidth <= 360`. Run `npm --prefix web run e2e` — PASS. toml r4: add `[[gate.steps]]` `web-e2e` (`npm --prefix web run e2e`, not fast, `timeout_seconds = 300`); `scripts/gate --only web-e2e` GREEN.
-- [ ] **Step 6: Commit** `feat(web): bilingual content, language toggle and parity test` with Provenance (B-003, T2), Rulings, Evidence; ticks staged.
+- [x] **Step 1: Failing tests** — `keyParity` returns `missingInB: ["guest.title"]` for `{guest:{title:"x"}}` vs `{guest:{}}`; returns empty arrays for identical nested shapes; `en.json` vs `gu.json` parity is empty (real files). `LanguageToggle`: clicking `gu` changes `guest.title` text and sets `localStorage["rsvp.lang"] = "gu"` and `document.documentElement.lang = "gu"`; a stored `fr` falls back to `en`.
+- [x] **Step 2: Run** `npm --prefix web test` — expected FAIL.
+- [x] **Step 3: Implement** content files (keys: `meta.placeholder`, `lang.en`, `lang.gu`, `guest.title`, `guest.subtitle`, `admin.title`; Gujarati values are filler), `keyParity`, `initI18n`, `LanguageToggle`; render toggle and `guest.title` in `GuestApp`, `admin.title` in `AdminApp`.
+- [x] **Step 4: Run** `npm --prefix web test` and `run lint` — PASS.
+- [x] **Step 5: Phone smoke** — install `@playwright/test`, `npx --prefix web playwright install chromium`; `playwright.config.ts` project `phone` 360×740 with `webServer` running `vite preview` on a fixed free port; `language.spec.ts`: load `/`, read `guest.title`, click ગુજ, text differs, reload keeps Gujarati, `scrollWidth <= 360`. Run `npm --prefix web run e2e` — PASS. toml r4: add `[[gate.steps]]` `web-e2e` (`npm --prefix web run e2e`, not fast, `timeout_seconds = 300`); `scripts/gate --only web-e2e` GREEN.
+- [x] **Step 6: Commit** `feat(web): bilingual content, language toggle and parity test` with Provenance (B-003, T2), Rulings, Evidence; ticks staged.
 
 ## Day-Objective Manual Check
 Outcome to demonstrate: guest placeholder at `/` switches EN ↔ GU and keeps the choice on reload; `/admin` renders the admin placeholder; gate web steps GREEN.
