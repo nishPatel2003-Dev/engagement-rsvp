@@ -44,7 +44,7 @@ Proposed candidates, not pulls (order by value for the sprint goal):
 
 In-flight specs and plans for this sprint live under [docs/superpowers](../../docs/superpowers/README.md).
 
-Pulled B-IDs: none yet — pulled only after daily-plan approval.
+Pulled B-IDs: B-001, B-003 (Day 01 plan r1).
 Carried to a later sprint: B-005, B-006, B-008, B-009, B-010, B-024 (admin and story sections); asset and wording items B-013 to B-017.
 
 ## Day Goal Map
