@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 
 const GuestApp = lazy(() => import('./guest/GuestApp'))
 const AdminApp = lazy(() => import('./admin/AdminApp'))
@@ -10,6 +10,7 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<GuestApp />} />
         <Route path="/admin/*" element={<AdminApp />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
   )

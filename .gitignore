@@ -11,3 +11,4 @@ web/playwright-report
 *.log
 dist-ssr
 .DS_Store
+web/reports
