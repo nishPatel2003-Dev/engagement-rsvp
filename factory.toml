@@ -34,6 +34,27 @@ general = "github-copilot/claude-haiku-5.5"
 
 [gate]
 
+[[gate.steps]]
+name = "web-test"
+run = "npm --prefix web test"
+fast = true
+
+[[gate.steps]]
+name = "web-lint"
+run = "npm --prefix web run lint"
+fast = true
+
+[[gate.steps]]
+name = "web-build"
+run = "npm --prefix web run build"
+timeout_seconds = 300
+
+[[units]]
+name = "web"
+path = "web"
+test = "npm --prefix web test"
+lint = "npm --prefix web run lint"
+
 [security]
 sensitive_data_classes = ["guest PII", "credentials"]
 forbidden_paths = [".env", "*.pem", "web/.env*", "supabase/.env*"]

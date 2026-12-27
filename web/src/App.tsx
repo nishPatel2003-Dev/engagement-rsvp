@@ -1,0 +1,24 @@
+import { lazy, Suspense } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router'
+
+const GuestApp = lazy(() => import('./guest/GuestApp'))
+const AdminApp = lazy(() => import('./admin/AdminApp'))
+
+export function AppRoutes() {
+  return (
+    <Suspense fallback={null}>
+      <Routes>
+        <Route path="/" element={<GuestApp />} />
+        <Route path="/admin/*" element={<AdminApp />} />
+      </Routes>
+    </Suspense>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  )
+}
