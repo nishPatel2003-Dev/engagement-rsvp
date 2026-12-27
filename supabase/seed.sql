@@ -14,7 +14,7 @@ insert into public.rsvps (household_id, attending, party_mode, headcount) values
   ('00000000-0000-0000-0000-0000000000c4', true,  'fixed',        2),
   ('00000000-0000-0000-0000-0000000000c6', false, null,           null);
 
--- Admin has no usable password; admin sign-in is set up with the admin site.
+-- Admin has no usable password or other auth columns needed for real sign-in; admin sign-in is deferred to B-008.
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000ad', 'admin@example.com');
 insert into public.admins (user_id) values ('00000000-0000-0000-0000-0000000000ad');
