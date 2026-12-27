@@ -1,5 +1,5 @@
 begin;
-select plan(13);
+select plan(15);
 
 select has_table('public', 'households', 'households exists');
 select has_table('public', 'rsvps', 'rsvps exists');
@@ -32,11 +32,21 @@ select throws_ok(
   $$insert into public.rsvps (household_id, attending, party_mode, headcount) values ('00000000-0000-0000-0000-000000000001', true, 'whole_family', 0)$$,
   '23514', null, 'whole_family headcount 0 rejected');
 
+insert into public.households (id, surname, phone_e164)
+values ('00000000-0000-0000-0000-000000000003', 'Othersurname', '+447700900006');
+
 insert into public.rsvps (household_id, attending, party_mode, headcount)
 values ('00000000-0000-0000-0000-000000000001', true, 'fixed', 2);
 select throws_ok(
   $$insert into public.rsvps (household_id, attending, party_mode, headcount) values ('00000000-0000-0000-0000-000000000001', true, 'fixed', 3)$$,
   '23505', null, 'second rsvp for household rejected');
+
+select throws_ok(
+  $$insert into public.rsvps (household_id, attending) values ('00000000-0000-0000-0000-000000000003', true)$$,
+  '23514', null, 'attending without party mode rejected');
+select throws_ok(
+  $$insert into public.rsvps (household_id, attending, party_mode, headcount) values ('00000000-0000-0000-0000-000000000003', false, 'fixed', 4)$$,
+  '23514', null, 'not attending with party mode rejected');
 
 select * from finish();
 rollback;

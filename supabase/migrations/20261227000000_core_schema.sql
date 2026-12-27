@@ -15,6 +15,9 @@ create table public.rsvps (
   party_mode text constraint rsvps_party_mode_check check (party_mode in ('whole_family', 'fixed')),
   headcount integer,
   updated_at timestamptz not null default now(),
+  constraint rsvps_attending_mode_check check (
+    (attending and party_mode is not null) or (not attending and party_mode is null)
+  ),
   constraint rsvps_headcount_check check (
     (party_mode is null and headcount is null)
     or (party_mode = 'fixed' and headcount between 1 and 8)
@@ -45,6 +48,12 @@ alter table public.login_attempts enable row level security;
 
 revoke all on all tables in schema public from anon;
 revoke all on all sequences in schema public from anon;
+revoke truncate, trigger, references on all tables in schema public from authenticated;
+
+alter default privileges for role postgres in schema public revoke all on tables from anon;
+alter default privileges for role postgres in schema public revoke all on sequences from anon;
+alter default privileges for role postgres in schema public revoke execute on functions from anon, public;
+alter default privileges for role postgres in schema public revoke truncate, trigger, references on tables from authenticated;
 
 create function public.is_admin()
 returns boolean
