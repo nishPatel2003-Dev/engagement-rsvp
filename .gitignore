@@ -7,3 +7,7 @@ web/node_modules
 web/dist
 web/test-results
 web/playwright-report
+*.local
+*.log
+dist-ssr
+.DS_Store
