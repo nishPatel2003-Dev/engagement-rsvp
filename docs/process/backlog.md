@@ -46,7 +46,7 @@ Add one row per epic as `E-NN <epic name>` with its outcome, story range, priori
 
 | ID | Item | Type | Status | Pulled into | Related | Priority | Size | Timing | Source / owner / tracking |
 |---|---|---|---|---|---|---|---|---|---|
-| B-002 | Supabase: migrations, RLS, synthetic seed, pgTAP tests; staging and production projects created (needs approval). Done when `supabase test db` passes locally | follow-up | Open |  |  | P1 | M | H1 | bootstrap 2026-12-26 / project lead |
+| B-002 | Supabase: migrations, RLS, synthetic seed, pgTAP tests; staging and production projects created (needs approval). Done when `supabase test db` passes locally | follow-up | Pulled | sprint01 |  | P1 | M | H1 | bootstrap 2026-12-26 / project lead |
 | B-004 | Envelope gate and `guest_login`: phone normalisation, surname match, lockout after 5 failures in 15 minutes, neutral errors. Done when pgTAP and e2e cover each case | follow-up | Open |  |  | P1 | M | H1 | bootstrap 2026-12-26 / project lead |
 | B-005 | Celebratory stop-motion envelope entrance with reduced-motion cut. Done when walked at phone width with motion on and off | follow-up | Open |  |  | P2 | M | H1 | bootstrap 2026-12-26 / project lead |
 
