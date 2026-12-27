@@ -49,6 +49,11 @@ name = "web-build"
 run = "npm --prefix web run build"
 timeout_seconds = 300
 
+[[gate.steps]]
+name = "web-e2e"
+run = "npm --prefix web run e2e"
+timeout_seconds = 300
+
 [[units]]
 name = "web"
 path = "web"

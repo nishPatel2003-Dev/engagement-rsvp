@@ -1,0 +1,9 @@
+{
+  "meta": { "placeholder": true },
+  "lang": { "en": "EN", "gu": "ગુજ" },
+  "guest": {
+    "title": "Placeholder title",
+    "subtitle": "Placeholder subtitle"
+  },
+  "admin": { "title": "Placeholder admin title" }
+}
