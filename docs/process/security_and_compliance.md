@@ -12,7 +12,7 @@ approval relaxes them. Approval to act is an explicit user decision for that act
 - Never commit credentials, keys, tokens, private or personal data, or real data
   exports. Generated outputs stay gitignored.
 - Forbidden tracked paths (`[security].forbidden_paths`):
-  `.env`, `*.pem`.
+  `.env`, `*.pem`, `web/.env*`, `supabase/.env*`.
 - Sensitive data classes (`[security].sensitive_data_classes`):
   guest PII, credentials.
   They never appear in commits, logs, docs, prompts, test fixtures or evidence; mask
@@ -25,7 +25,7 @@ approval relaxes them. Approval to act is an explicit user decision for that act
 ## Approvals for live actions
 
 - Explicit user approval first (`[security].approval_required`):
-  cloud writes, publication, destructive data ops;
+  cloud writes, publication, destructive data ops, production database writes, migrations to production;
   always also: cloud or data writes, DDL, destination changes, publication,
   deployment, merges, force-pushes, deletes, public comments, bulk edits and messages
   sent on someone else's behalf.

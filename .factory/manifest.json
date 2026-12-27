@@ -247,7 +247,7 @@
     },
     "docs/process/security_and_compliance.md": {
       "class": "templated",
-      "sha256": "3a6ecb70314e8bad265aefaaf33c9c5ed5f7f6f652f20dd07f34b3e6867f311d"
+      "sha256": "5f5d7b8e3572b58c99c483bc49e2b6e0de1409b1a36d84ea7d78318123be2910"
     },
     "docs/process/sprint_workflow.md": {
       "class": "framework",
