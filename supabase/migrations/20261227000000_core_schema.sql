@@ -21,7 +21,7 @@ create table public.rsvps (
   constraint rsvps_headcount_check check (
     (party_mode is null and headcount is null)
     or (party_mode = 'fixed' and headcount between 1 and 8)
-    or (party_mode = 'whole_family' and headcount >= 1)
+    or (party_mode = 'whole_family' and headcount between 1 and 50)
   )
 );
 
@@ -32,10 +32,12 @@ create table public.admins (
 
 create table public.login_attempts (
   id bigint generated always as identity primary key,
-  phone_e164 text,
+  phone_e164 text
+    constraint login_attempts_phone_e164_format check (phone_e164 ~ '^\+[1-9][0-9]{7,14}$'),
   client_key text,
   succeeded boolean not null,
-  attempted_at timestamptz not null default now()
+  attempted_at timestamptz not null default now(),
+  constraint login_attempts_identifier_check check (phone_e164 is not null or client_key is not null)
 );
 
 create index login_attempts_phone_attempted_idx on public.login_attempts (phone_e164, attempted_at);
@@ -54,6 +56,23 @@ alter default privileges for role postgres in schema public revoke all on tables
 alter default privileges for role postgres in schema public revoke all on sequences from anon;
 alter default privileges for role postgres in schema public revoke execute on functions from anon, public;
 alter default privileges for role postgres in schema public revoke truncate, trigger, references on tables from authenticated;
+
+create function public.set_updated_at()
+returns trigger
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  new.updated_at := clock_timestamp();
+  return new;
+end;
+$$;
+
+revoke execute on function public.set_updated_at() from public, anon;
+
+create trigger rsvps_set_updated_at before update on public.rsvps
+  for each row execute function public.set_updated_at();
 
 create function public.is_admin()
 returns boolean
