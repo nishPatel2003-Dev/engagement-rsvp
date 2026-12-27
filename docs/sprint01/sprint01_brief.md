@@ -44,7 +44,7 @@ Proposed candidates, not pulls (order by value for the sprint goal):
 
 In-flight specs and plans for this sprint live under [docs/superpowers](../../docs/superpowers/README.md).
 
-Pulled B-IDs: B-001, B-003 (Day 01 plan r1).
+Pulled B-IDs: B-001, B-003 (Day 01 plan r1; both done Day 01).
 Carried to a later sprint: B-005, B-006, B-008, B-009, B-010, B-024 (admin and story sections); asset and wording items B-013 to B-017.
 
 ## Day Goal Map
@@ -64,6 +64,7 @@ under `docs/sprint01/days/`.
 
 | Day | Design | Plan | Outcome / notes |
 |---|---|---|---|
+| 01 | [design](days/day01_design.md) | [plan](days/day01_plan.md) | Closed 2026-12-27; goal met, gate GREEN; outcome in the [sprint log](sprint01_log.md#entries) |
 
 Daily files follow the [Day Card skeleton](days/README.md).
 
