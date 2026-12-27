@@ -77,12 +77,12 @@ B-002 (local slice). Owner nishPatel2003-Dev. Prerequisite: T1 merged on the per
 - Consumes: T1 tables.
 - Produces: seed with 6 households (3 `groom`, 2 `bride`, 1 null side), phones `+447700900001`–`+447700900006`, RSVPs for 3 of them covering `whole_family` (headcount 5), `fixed` (2) and not attending; one admin user `admin@example.com` in `auth.users` and `admins`. Day 3 tests log in as these households.
 
-- [ ] **Step 1: Failing test** — `seed.test.sql`: 6 households; every phone matches `^\+447700900[0-9]{3}$`; 3 RSVPs with the modes above; exactly one admin.
-- [ ] **Step 2: Run** the step-3 command from T1 — expected FAIL.
-- [ ] **Step 3: Implement** `seed.sql` (idempotent with `db reset`).
-- [ ] **Step 4: Run** — PASS.
-- [ ] **Step 5: Gate step** — add `[[gate.steps]]` `db-test`: `run = "npx --yes supabase@3.8.0 start && npx --yes supabase@3.8.0 db reset && npx --yes supabase@3.8.0 test db; rc=$?; npx --yes supabase@3.8.0 stop; exit $rc"`, `timeout_seconds = 900`, not fast. Run `scripts/gate --only db-test` — GREEN. Proof of the failure path: temporarily break one assertion, `scripts/gate --only db-test` is RED and `docker ps` shows no `supabase_` containers; revert.
-- [ ] **Step 6: Commit** `feat(db): synthetic seed and db-test gate step` with Provenance (B-002 local slice, T2), Rulings, Evidence; ticks staged.
+- [x] **Step 1: Failing test** — `seed.test.sql`: 6 households; every phone matches `^\+447700900[0-9]{3}$`; 3 RSVPs with the modes above; exactly one admin.
+- [x] **Step 2: Run** the step-3 command from T1 — expected FAIL.
+- [x] **Step 3: Implement** `seed.sql` (idempotent with `db reset`).
+- [x] **Step 4: Run** — PASS.
+- [x] **Step 5: Gate step** — add `[[gate.steps]]` `db-test`: `run = "npx --yes supabase@3.8.0 start && npx --yes supabase@3.8.0 db reset && npx --yes supabase@3.8.0 test db; rc=$?; npx --yes supabase@3.8.0 stop; exit $rc"`, `timeout_seconds = 900`, not fast. Run `scripts/gate --only db-test` — GREEN. Proof of the failure path: temporarily break one assertion, `scripts/gate --only db-test` is RED and `docker ps` shows no `supabase_` containers; revert.
+- [x] **Step 6: Commit** `feat(db): synthetic seed and db-test gate step` with Provenance (B-002 local slice, T2), Rulings, Evidence; ticks staged.
 
 ## Day-Objective Manual Check
 Outcome to demonstrate: the local database builds from migration and seed, admins can read the seeded households, the public key cannot, and the gate's `db-test` is GREEN.

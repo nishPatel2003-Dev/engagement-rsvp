@@ -1,4 +1,9 @@
 begin;
+-- start from empty tables so the synthetic seed does not interfere
+delete from public.admins;
+delete from auth.users;
+delete from public.households;
+delete from public.login_attempts;
 select plan(53);
 
 insert into auth.users (id, email) values
