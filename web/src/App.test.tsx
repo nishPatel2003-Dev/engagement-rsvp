@@ -54,4 +54,13 @@ describe('AppRoutes', () => {
     expect(document.documentElement.lang).toBe('en')
     expect(localStorage.getItem('rsvp.lang')).toBe('gu')
   })
+
+  it('restores the page language when leaving admin', async () => {
+    document.documentElement.lang = 'gu'
+    const { unmount } = renderAt('/admin')
+    await screen.findByTestId('admin-app')
+    expect(document.documentElement.lang).toBe('en')
+    unmount()
+    expect(document.documentElement.lang).toBe('gu')
+  })
 })
