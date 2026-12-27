@@ -51,6 +51,7 @@ describe('AppRoutes', () => {
     )
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(en.admin.title)
     expect(i18n.language).toBe('gu')
+    expect(document.documentElement.lang).toBe('en')
     expect(localStorage.getItem('rsvp.lang')).toBe('gu')
   })
 })
