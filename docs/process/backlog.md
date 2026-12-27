@@ -57,8 +57,6 @@ Add one row per epic as `E-NN <epic name>` with its outcome, story range, priori
 
 | ID | Item | Type | Status | Pulled into | Related | Priority | Size | Timing | Source / owner / tracking |
 |---|---|---|---|---|---|---|---|---|---|
-| B-001 | Scaffold `web/` (Vite, React, TypeScript, approved libraries); add the `web` unit and gate steps to `factory.toml` (toml r3) and build/run commands. Done when `scripts/gate` runs the web steps GREEN | follow-up | Open |  |  | P1 | M | H1 | bootstrap 2026-12-26 / project lead |
-| B-003 | i18n: `en.json`/`gu.json` placeholder keys, `event.json`, key-parity test. Done when the parity test fails on a missing key | follow-up | Open |  |  | P1 | S | H1 | bootstrap 2026-12-26 / project lead |
 | B-006 | Scroll story sections 1-4 and 6 with Polaroid placeholders. Done when walked at 360px in both languages | follow-up | Open |  |  | P1 | L | H1 | bootstrap 2026-12-26 / project lead |
 | B-007 | RSVP section: party size (Whole family + headcount, or 1-8), save, thank-you, Update RSVP, deadline lock. Done when e2e covers submit, update and locked | follow-up | Open |  |  | P1 | M | H1 | bootstrap 2026-12-26 / project lead |
 | B-017 | Final EN/GU wording and venue, address, time. Done when no placeholder keys remain | follow-up | Open |  |  | P2 | S | H2 | bootstrap 2026-12-26 / project lead |
