@@ -58,12 +58,12 @@ B-002 (local slice). Owner nishPatel2003-Dev. Prerequisite: Docker Desktop runni
 **Interfaces:**
 - Produces: tables `public.households(id, surname, surname_key, phone_e164, side, invite_sent_at, created_at)`, `public.rsvps(household_id, attending, party_mode, headcount, updated_at)`, `public.admins(user_id, created_at)`, `public.login_attempts(id, phone_e164, client_key, succeeded, attempted_at)`; `public.is_admin() returns boolean`; `public.purge_login_attempts(retain interval default '30 days') returns integer`. Day 3 adds `guest_*` functions against these.
 
-- [ ] **Step 1: Init** the project; add the `.gitignore` lines.
-- [ ] **Step 2: Failing tests** — `schema.test.sql`: `has_table` ×4; `col_is_unique('households','phone_e164')`; check constraints reject `side='other'`, `party_mode='some'`, `fixed` with headcount 0 and 9, `whole_family` with headcount 0, phone `07700900001` (no `+`); second RSVP for the same household fails. `security.test.sql`: RLS enabled on all four tables; as role `anon`: `select` on each table throws `42501` or returns 0 rows and every insert throws; as `authenticated` with a JWT `sub` not in `admins`: 0 rows visible, insert fails; as an admin user (row in `auth.users` + `admins`): insert and select a household and RSVP succeed; `is_admin` has `search_path` set in `pg_proc.proconfig`. `purge.test.sql`: rows at 31 and 29 days old → `purge_login_attempts()` returns 1 and keeps the 29-day row; non-admin call fails.
-- [ ] **Step 3: Run** `npx --yes supabase@3.8.0 start && npx --yes supabase@3.8.0 test db; rc=$?; npx --yes supabase@3.8.0 stop; exit $rc` — expected FAIL (no tables).
-- [ ] **Step 4: Implement** the migration per the Interfaces block and the design's Design section; `revoke all on all tables in schema public from anon`; policies only for admins.
-- [ ] **Step 5: Run** `start && db reset && test db; stop` — all PASS; nothing left running (`docker ps` shows no `supabase_` containers).
-- [ ] **Step 6: Commit** `feat(db): core schema, admin-only RLS and purge function` with Provenance (B-002 local slice, day 02 plan T1), Rulings, Evidence; ticks staged.
+- [x] **Step 1: Init** the project; add the `.gitignore` lines.
+- [x] **Step 2: Failing tests** — `schema.test.sql`: `has_table` ×4; `col_is_unique('households','phone_e164')`; check constraints reject `side='other'`, `party_mode='some'`, `fixed` with headcount 0 and 9, `whole_family` with headcount 0, phone `07700900001` (no `+`); second RSVP for the same household fails. `security.test.sql`: RLS enabled on all four tables; as role `anon`: `select` on each table throws `42501` or returns 0 rows and every insert throws; as `authenticated` with a JWT `sub` not in `admins`: 0 rows visible, insert fails; as an admin user (row in `auth.users` + `admins`): insert and select a household and RSVP succeed; `is_admin` has `search_path` set in `pg_proc.proconfig`. `purge.test.sql`: rows at 31 and 29 days old → `purge_login_attempts()` returns 1 and keeps the 29-day row; non-admin call fails.
+- [x] **Step 3: Run** `npx --yes supabase@3.8.0 start && npx --yes supabase@3.8.0 test db; rc=$?; npx --yes supabase@3.8.0 stop; exit $rc` — expected FAIL (no tables).
+- [x] **Step 4: Implement** the migration per the Interfaces block and the design's Design section; `revoke all on all tables in schema public from anon`; policies only for admins.
+- [x] **Step 5: Run** `start && db reset && test db; stop` — all PASS; nothing left running (`docker ps` shows no `supabase_` containers).
+- [x] **Step 6: Commit** `feat(db): core schema, admin-only RLS and purge function` with Provenance (B-002 local slice, day 02 plan T1), Rulings, Evidence; ticks staged.
 
 ### Task 2: Synthetic seed and db-test gate step
 

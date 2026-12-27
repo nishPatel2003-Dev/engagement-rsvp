@@ -12,3 +12,5 @@ web/playwright-report
 dist-ssr
 .DS_Store
 web/reports
+supabase/.temp
+supabase/.branches
