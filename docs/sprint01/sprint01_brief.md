@@ -1,75 +1,61 @@
-# Sprint 01 brief — <sprint title>
+# Sprint 01 brief — Guest envelope and RSVP, locally
 
 > **Owns:** the Sprint 01 brief — scope, goal, capacity, candidate order and current blockers.
 > **Read when:** executing Sprint 01 or planning its days.
-> **Status:** Draft — awaiting team planning.
+> **Status:** Active — Approved 2026-12-27; Brief R1.
 > **Workflow:** [Shared sprint workflow](../../docs/process/sprint_workflow.md).
-
-This brief is a guided skeleton. The team fills it at the Sprint 01 kickoff
-([kickoff prompt](../../docs/process/sprint_workflow_templates.md#opencode-sprint-kickoff));
-the agent proposes, the user approves. Until then the status stays Draft and
-unfilled sections are INFO only. On approval set the status to the current
-revision line (e.g. `Approved <date>; Brief R1`). Delete these guidance lines
-and the examples once a section is filled; history goes to the sprint log.
 
 ## Sprint Goal
 
-Sprint goal: <one sentence: the outcome a stakeholder can observe at sprint end>
-Journey: <vision [delivery-horizon](../../docs/vision/vision.md#delivery-horizons) row this advances; what is deliberately left for later>
+Sprint goal: on a local setup, a synthetic household opens the envelope on a phone-sized screen, in English or Gujarati, and submits and updates its RSVP; wrong details are refused and repeated failures lock out.
+Journey: advances [H1 — First live version](../../docs/vision/vision.md#delivery-horizons) (guest side, locally). Left for later: admin site (dashboard, CSV, invites), scroll-story sections, stop-motion entrance and real assets, creating staging/production Supabase projects (approval each) and deployment.
 Done when:
-- <observable condition, naming who verifies it and how (tests, walkthrough, evidence)>
-- <the recorded close evidence: walkthrough, `doc_check` pass and the actual day-close gate verdict; skipped legs never count as green>
-Dependencies: <see the Day Goal Map for handoffs and conditional work>
-Current blockers: <unresolved facts or decisions with owner links; no history>
-
-> Example: *Sprint goal: a user can export their report as CSV from the dashboard. Done when: Jane verifies export with tests on the integrated view; the product owner records the ready revision.*
+- `scripts/gate` is GREEN with the `web` unit test and lint steps and the database tests; the EN/GU key-parity test passes; the design lint rejects a raw colour (Nishal verifies from gate output).
+- A Playwright walkthrough at 360×740 in both languages covers: correct login, wrong surname refused with a neutral message, lockout after 5 failures, RSVP submit (Whole family + headcount, and a fixed size), thank-you and Update RSVP (Nishal reviews the walkthrough evidence).
+- Close evidence recorded: walkthrough, `doc_check` pass and the actual day-close gate verdict; skipped legs never count as green.
+Dependencies: see the Day Goal Map.
+Current blockers: none for local work; photos, doodles and the reference video are not needed (placeholders).
 
 ## Sprint Team
 
-Capacity owner ([Standing Rule 1](../../docs/process/sprint_workflow.md#standing-rules)). At kickoff, pick the
-people taking part from the contributor pool listed in `factory.toml`
-(`[[team.contributors]]`) and enter their hours for each day (0 = off). The block is not
-re-asked each morning; a mid-sprint change is a material change handled with options
-and a user choice.
+Capacity owner ([Standing Rule 1](../../docs/process/sprint_workflow.md#standing-rules)).
 
 | Contributor | GitHub | Role | Day 1 | Day 2 | Day 3 | Day 4 | Day 5 |
 |---|---|---|---|---|---|---|---|
-
-<!-- Example row (copy under the header above, one per participant):
-| Jane Doe | jdoe | developer | 6 | 6 | 6 | 6 | 6 |
--->
+| Nishal Patel | nishPatel2003-Dev | lead | 6 | 6 | 6 | 6 | 6 |
 
 ## Sprint Design
 
-Capacity: <summarise the Sprint Team block, e.g. "Jane Mon-Thu, Sam Mon-Wed; N person-days">
-Constraints: <data, security, environment or dependency limits that bound the sprint; link owners>
-Design revision: <R1>; approval evidence: <sprint-log entry link or Pending>
+Capacity: Nishal, 5 days × 6 h = 30 h (Sun 27 Dec - Thu 31 Dec); sole lead, approver and developer; agents implement.
+Constraints: local only — no cloud writes, Supabase project creation or deploys without per-action approval ([DATA_SAFETY](../../DATA_SAFETY.md), [environments](../../docs/operations/environments.md)); synthetic data only; design rules in [design-system](../../docs/architecture/design-system.md); boundaries in [architecture](../../docs/architecture/architecture.md#boundaries-and-dependencies).
+Design revision: R1; approval evidence: [sprint log](sprint01_log.md#entries), 2026-12-27 approval entry.
 
 Proposed candidates, not pulls (order by value for the sprint goal):
 
 | # | Candidate | B-IDs | Why now |
 |---|---|---|---|
-<!-- | 1 | <candidate> | B-NNN | <reason it comes first> | -->
+| 1 | Scaffold, `web` unit and gate steps | B-001 | Everything else builds on it |
+| 2 | i18n keys, toggle, parity test | B-003 | Bilingual from the first screen |
+| 3 | Local Supabase schema, RLS, seed, pgTAP | B-002 | Login and RSVP need it (local part only) |
+| 4 | Envelope gate and `guest_login` with lockout | B-004 | Core of the sprint goal |
+| 5 | Design tokens, fonts, base components, design lint | B-011, B-012 | Done-when design lint; Gujarati fonts |
+| 6 | RSVP card with update and deadline lock | B-007 | Completes the guest flow |
+| 7 | Stale approval list in environments.md | B-023 | Small doc fix |
 
 In-flight specs and plans for this sprint live under [docs/superpowers](../../docs/superpowers/README.md).
 
-Revision (R1, <date>): <what changed and why>; approved by <name>
-Addition (R2, <day> planning): <B-IDs pulled and why>; see the day plan.
-
-Pulled B-IDs: <none yet — B-IDs are pulled only after daily-plan approval and recorded here with their backlog Status `Pulled` and Pulled into `sprint01`>
-Carried to a later sprint: <B-IDs deliberately left out>
+Pulled B-IDs: none yet — pulled only after daily-plan approval.
+Carried to a later sprint: B-005, B-006, B-008, B-009, B-010, B-024 (admin and story sections); asset and wording items B-013 to B-017.
 
 ## Day Goal Map
 
-One row per planned day; this table is authoritative for day goals. Daily designs link here and do not copy it.
-
 | Day | Outcome Goal | Dependencies / Constraints |
 |---|---|---|
-| 1 | <goal for the day; assignee by name, within that day's Sprint Team hours> | <handoffs, conditional work, immovable items> |
-| 2 | <goal for the day; assignee by name, within that day's Sprint Team hours> | <handoffs, conditional work, immovable items> |
-| 3 | <goal for the day; assignee by name, within that day's Sprint Team hours> | <handoffs, conditional work, immovable items> |
-| 4 | <goal for the day; assignee by name, within that day's Sprint Team hours> | <handoffs, conditional work, immovable items> |
-| 5 | <goal for the day; assignee by name, within that day's Sprint Team hours> | <handoffs, conditional work, immovable items> |
+| 1 | App skeleton builds and its tests run in the gate; EN/GU placeholder content with toggle and key-parity test (Nishal, 6 h) | toml r3 (`web` unit, gate steps) needs approval |
+| 2 | Local database with approved tables, RLS and synthetic seed; database tests pass (Nishal, 6 h) | Docker default; staging fallback needs approval; local only |
+| 3 | Login end to end: phone + surname, lockout, neutral errors, behind a basic envelope screen (Nishal, 6 h) | Day 2 |
+| 4 | Design foundation: tokens, self-hosted fonts rendering Gujarati, paper/Polaroid/button pieces, design lint (Nishal, 6 h) | Day 1; envelope restyled with them |
+| 5 | RSVP card (party size, submit, thank-you, Update RSVP, deadline lock), phone walkthrough in both languages, day close (Nishal, 6 h) | Days 3 and 4 |
 
 ## Daily File Map
 
@@ -78,7 +64,6 @@ under `docs/sprint01/days/`.
 
 | Day | Design | Plan | Outcome / notes |
 |---|---|---|---|
-<!-- | 01 | design link | plan link | Closed <date>; outcome in the sprint log | -->
 
 Daily files follow the [Day Card skeleton](days/README.md).
 
@@ -86,4 +71,3 @@ Daily files follow the [Day Card skeleton](days/README.md).
 
 | Received | Input | Disposition |
 |---|---|---|
-<!-- | <date> | <what a stakeholder asked or ruled> | <B-ID, note, or Open — what is awaited> | -->
