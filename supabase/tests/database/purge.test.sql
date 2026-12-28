@@ -16,7 +16,7 @@ insert into public.login_attempts (phone_e164, succeeded, attempted_at) values
 
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000b1","role":"authenticated"}';
-select throws_ok($$select public.purge_login_attempts()$$, '42501', null, 'non-admin purge fails');
+select throws_ok($$select public.purge_login_attempts()$$, '42501', null, 'authenticated without admin role is denied: purge fails');
 reset role;
 
 set local role anon;
