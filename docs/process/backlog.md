@@ -48,6 +48,7 @@ Add one row per epic as `E-NN <epic name>` with its outcome, story range, priori
 |---|---|---|---|---|---|---|---|---|---|
 | B-002 | Supabase: migrations, RLS, synthetic seed, pgTAP tests; staging and production projects created (needs approval). Done when `supabase test db` passes locally | follow-up | Pulled | sprint01 |  | P1 | M | H1 | bootstrap 2026-12-26 / project lead |
 | B-004 | Envelope gate and `guest_login`: phone normalisation, surname match, lockout after 5 failures in 15 minutes, neutral errors. Done when pgTAP and e2e cover each case | follow-up | Open |  |  | P1 | M | H1 | bootstrap 2026-12-26 / project lead |
+| B-027 | Injection guards, standing check on every input-handling day: typed parameters only and no dynamic SQL from guest input (pgTAP hostile-input test); no `dangerouslySetInnerHTML` or `eval` (lint rule); `wa.me` phone and text URL-encoded; CSV cells starting with `= + - @` neutralised. Done when each guard has its test | follow-up | Open |  | B-004, B-009, B-010, B-011 | P1 | — | H1 | intake 2026-12-28: invite-type-rsvp |
 | B-005 | Celebratory stop-motion envelope entrance with reduced-motion cut. Done when walked at phone width with motion on and off | follow-up | Open |  |  | P2 | M | H1 | bootstrap 2026-12-26 / project lead |
 
 ## US-02 — Scroll invitation and RSVP
@@ -58,9 +59,9 @@ Add one row per epic as `E-NN <epic name>` with its outcome, story range, priori
 | ID | Item | Type | Status | Pulled into | Related | Priority | Size | Timing | Source / owner / tracking |
 |---|---|---|---|---|---|---|---|---|---|
 | B-006 | Scroll story sections 1-4 and 6 with Polaroid placeholders. Done when walked at 360px in both languages | follow-up | Open |  |  | P1 | L | H1 | bootstrap 2026-12-26 / project lead |
-| B-007 | RSVP section: party size (Whole family + headcount, or 1-8), save, thank-you, Update RSVP, deadline lock. Done when e2e covers submit, update and locked | follow-up | Open |  |  | P1 | M | H1 | bootstrap 2026-12-26 / project lead |
+| B-007 | RSVP section: yes/no answer to the admin-set invite (type wording shown, no number entry), save, thank-you, Update RSVP, deadline lock. Done when e2e covers submit, update and locked | follow-up | Open |  |  | P1 | M | H1 | bootstrap 2026-12-26 / project lead |
 | B-017 | Final EN/GU wording and venue, address, time. Done when no placeholder keys remain | follow-up | Open |  |  | P2 | S | H2 | bootstrap 2026-12-26 / project lead |
-| B-018 | Open question: add accompanying-guest names and a message to the RSVP? Needs vision and architecture revisions | decision | Open |  |  | P3 | S | H2 | bootstrap 2026-12-26 / project lead |
+| B-026 | Invite-type copy: keys `invite.wholeFamily` (Gujarati sarvo phrase), `invite.couple` (Gujarati sa-jode phrase), `invite.single` (neutral "we invite you to our engagement"); Gujarati text supplied by the couple; English never translates sa-jode literally (neutral couple line, final wording by the couple). Done when all three render in both languages | follow-up | Open |  | B-007, B-009, B-017 | P2 | — | H1 | intake 2026-12-28: invite-type-rsvp |
 | B-025 | Later: photo sharing, reminders, optional paid WhatsApp Cloud API (cost approval needed) | follow-up | Open |  |  | P3 | L | H3 | bootstrap 2026-12-26 / project lead |
 
 ## US-03 — Households and invites
@@ -70,8 +71,8 @@ Add one row per epic as `E-NN <epic name>` with its outcome, story range, priori
 
 | ID | Item | Type | Status | Pulled into | Related | Priority | Size | Timing | Source / owner / tracking |
 |---|---|---|---|---|---|---|---|---|---|
-| B-008 | Admin sign-in and allow-list; household CRUD including side; lockout view and clear. Done when e2e covers each | follow-up | Open |  |  | P1 | M | H1 | bootstrap 2026-12-26 / project lead |
-| B-009 | Per-household `wa.me` link with bilingual pre-filled message and sent status. Done when the link opens WhatsApp with the message | follow-up | Open |  |  | P1 | S | H1 | bootstrap 2026-12-26 / project lead |
+| B-008 | Admin sign-in and allow-list; household CRUD with surname, phone, side and invite type, asking the family size (numbers only, 1-50) for whole family (couple fixed 2, single 1); lockout view and clear. Done when e2e covers each | follow-up | Open |  |  | P1 | M | H1 | bootstrap 2026-12-26 / project lead |
+| B-009 | Per-household `wa.me` link with bilingual pre-filled message worded by invite type, and sent status. Done when the link opens WhatsApp with the message | follow-up | Open |  |  | P1 | S | H1 | bootstrap 2026-12-26 / project lead |
 | B-024 | Sequential bulk-send flow for invite links | follow-up | Open |  |  | P2 | M | H2 | bootstrap 2026-12-26 / project lead |
 
 ## US-04 — Responses and data care
@@ -81,7 +82,7 @@ Add one row per epic as `E-NN <epic name>` with its outcome, story range, priori
 
 | ID | Item | Type | Status | Pulled into | Related | Priority | Size | Timing | Source / owner / tracking |
 |---|---|---|---|---|---|---|---|---|---|
-| B-010 | Dashboard: headcount per household, totals, side filter, CSV export. Done when CSV totals match the dashboard | follow-up | Open |  |  | P1 | M | H1 | bootstrap 2026-12-26 / project lead |
+| B-010 | Dashboard: invited count per household counted when it answers yes, totals, side filter, CSV export. Done when CSV totals match the dashboard | follow-up | Open |  |  | P1 | M | H1 | bootstrap 2026-12-26 / project lead |
 | B-019 | Keep production Supabase from pausing (weekly keep-alive) and confirm the go-live date | decision | Open |  |  | P2 | S | H1 | bootstrap 2026-12-26 / project lead |
 | B-020 | Backup approach (weekly admin CSV before the freeze) and guest-data deletion 90 days after the event | follow-up | Open |  |  | P2 | S | H2 | bootstrap 2026-12-26 / project lead |
 

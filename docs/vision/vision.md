@@ -34,13 +34,14 @@ Rules that decide trade-offs. Backlog priority and sprint goals are checked agai
    list and the household surname (case-insensitive); both must match. No codes,
    no accounts. → No OTP/SMS cost; accepted risk: someone knowing both can access
    that household.
-3. **Household is the unit.** One invite and one RSVP per household; party size is
-   "Whole family" (default, then asks the headcount) or 1-8. → Each household
-   record stores its attending headcount; the admin dashboard shows guests
-   attending per household plus totals.
-4. **One RSVP, editable.** After submitting, a guest sees the thank-you /
+3. **Household is the unit.** One invite and one RSVP per household. Admins set
+   the invite type: whole family (the admin enters the number of people), couple
+   (sa-jode, always 2) or single (1). → Guests never enter a number; when a
+   household attends, the dashboard counts its invited number, per household and
+   in total.
+4. **One RSVP, editable.** The guest answers yes or no, then sees the thank-you /
    save-the-date screen; no second RSVP is created, but an Update RSVP button
-   changes it until the deadline. → Updates overwrite the household's single
+   changes the answer until the deadline. → Updates overwrite the household's single
    record; admins see the latest answer.
 5. **Bilingual, data-driven content.** All guest-facing text comes from
    per-language JSON files (English, Gujarati) with identical keys, switched by a
@@ -64,7 +65,7 @@ Ordered horizons from the current one outwards. The backlog's Timing column and 
 <!-- | H1 — Proof of concept | <one-sentence outcome> | <observable evidence the horizon is reached> | -->
 
 <!-- factory:slot vision-horizons -->
-| H1 — First live version | Guest site (phone + surname login, household RSVP, thank-you / Update RSVP, EN/GU toggle, form locked after 3 Feb 2027) and admin site (guest/household CRUD, per-household headcount dashboard, CSV export, per-household click-to-chat invite link with sent status), all on placeholder JSON content | A listed test household logs in on a phone viewport, submits and updates in both languages; an unlisted number or wrong surname is refused; the dashboard and CSV show the household's headcount |
+| H1 — First live version | Guest site (phone + surname login, yes/no RSVP against the admin-set invite, thank-you / Update RSVP, EN/GU toggle, form locked after 3 Feb 2027) and admin site (household CRUD with side and invite type, per-household attending-count dashboard, CSV export, per-household click-to-chat invite link with sent status), all on placeholder JSON content | A listed test household logs in on a phone viewport, submits and updates in both languages; an unlisted number or wrong surname is refused; the dashboard and CSV count the household's invited number when it answers yes |
 | H2 — Event-ready | Confirmed event wording in English and Gujarati; a quick sequential send flow for invite links | Every guest screen renders the final copy with no missing keys in either language; an admin sends invites to a list of test households back to back |
 | H3 — Later | Photo sharing; reminders; optional paid WhatsApp Cloud API only if the couple approves its cost | Each item delivered as its own approved backlog item |
 <!-- /factory:slot -->
