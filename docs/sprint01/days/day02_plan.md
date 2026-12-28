@@ -95,11 +95,11 @@ B-002 (local slice), design r2. Owner nishPatel2003-Dev. Prerequisite: T1-T2 on 
 **Interfaces:**
 - Produces: `public.households(..., side text not null, invite_type text not null, invited_count int not null, ...)`; `public.rsvps(household_id, attending, updated_at)` — `party_mode` and `headcount` removed. Day 3 `guest_*` functions return the invite type, never `side`.
 
-- [ ] **Step 1: Failing tests** — reject null `side`; reject `invite_type = 'group'`; `whole_family` accepts 1 and 50, rejects 0 and 51; `couple` rejects 1 and 3, accepts 2; `single` rejects 2, accepts 1; `rsvps` has no `party_mode` or `headcount` column (`hasnt_column`); seed mapping: 6 households, 3 groom and 3 bride, invite types include all three (whole family counts 5 and 4, couple 2, single 1), 3 RSVPs (two yes, one no). Rename the "non-admin" tests to "authenticated without admin role is denied".
-- [ ] **Step 2: Run** `scripts/gate --only db-test` — expected RED on the new assertions.
-- [ ] **Step 3: Implement** the schema and seed changes; remove the obsolete party-mode/headcount checks and their tests.
-- [ ] **Step 4: Run** `scripts/gate --only db-test` and `scripts/gate --fast` — GREEN; no `supabase_` containers left.
-- [ ] **Step 5: Commit** `feat(db): invite type and count on households, required side, yes/no RSVP` with Provenance (B-002 local slice, day 02 plan T3, design r2), Rulings, Evidence; ticks staged.
+- [x] **Step 1: Failing tests** — reject null `side`; reject `invite_type = 'group'`; `whole_family` accepts 1 and 50, rejects 0 and 51; `couple` rejects 1 and 3, accepts 2; `single` rejects 2, accepts 1; `rsvps` has no `party_mode` or `headcount` column (`hasnt_column`); seed mapping: 6 households, 3 groom and 3 bride, invite types include all three (whole family counts 5 and 4, couple 2, single 1), 3 RSVPs (two yes, one no). Rename the "non-admin" tests to "authenticated without admin role is denied".
+- [x] **Step 2: Run** `scripts/gate --only db-test` — expected RED on the new assertions.
+- [x] **Step 3: Implement** the schema and seed changes; remove the obsolete party-mode/headcount checks and their tests.
+- [x] **Step 4: Run** `scripts/gate --only db-test` and `scripts/gate --fast` — GREEN; no `supabase_` containers left.
+- [x] **Step 5: Commit** `feat(db): invite type and count on households, required side, yes/no RSVP` with Provenance (B-002 local slice, day 02 plan T3, design r2), Rulings, Evidence; ticks staged.
 
 ## Day-Objective Manual Check
 Outcome to demonstrate: the local database builds from migration and seed, admins can read the seeded households, the public key cannot, and the gate's `db-test` is GREEN.

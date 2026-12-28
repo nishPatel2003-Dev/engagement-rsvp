@@ -4,25 +4,23 @@ create table public.households (
   surname_key text generated always as (lower(btrim(surname))) stored,
   phone_e164 text not null unique
     constraint households_phone_e164_format check (phone_e164 ~ '^\+[1-9][0-9]{7,14}$'),
-  side text constraint households_side_check check (side in ('groom', 'bride')),
+  side text not null constraint households_side_check check (side in ('groom', 'bride')),
+  invite_type text not null
+    constraint households_invite_type_check check (invite_type in ('whole_family', 'couple', 'single')),
+  invited_count integer not null,
   invite_sent_at timestamptz,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  constraint households_invited_count_check check (
+    (invite_type = 'whole_family' and invited_count between 1 and 50)
+    or (invite_type = 'couple' and invited_count = 2)
+    or (invite_type = 'single' and invited_count = 1)
+  )
 );
 
 create table public.rsvps (
   household_id uuid primary key references public.households (id) on delete cascade,
   attending boolean not null,
-  party_mode text constraint rsvps_party_mode_check check (party_mode in ('whole_family', 'fixed')),
-  headcount integer,
-  updated_at timestamptz not null default now(),
-  constraint rsvps_attending_mode_check check (
-    (attending and party_mode is not null) or (not attending and party_mode is null)
-  ),
-  constraint rsvps_headcount_check check (
-    (party_mode is null and headcount is null)
-    or (party_mode = 'fixed' and headcount between 1 and 8)
-    or (party_mode = 'whole_family' and headcount between 1 and 50)
-  )
+  updated_at timestamptz not null default now()
 );
 
 create table public.admins (
