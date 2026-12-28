@@ -7,8 +7,8 @@ Status: proposed; neither project exists yet. Schema owner: [architecture](../ar
 
 | Table | Holds | Data class |
 |---|---|---|
-| `households` | phone (E.164), surname, side (admin-only), invite sent time | guest PII |
-| `rsvps` | one per household: attending, party mode, headcount, updated time | guest PII by linkage |
+| `households` | phone (E.164), surname, side (groom/bride, required, admin-only), invite type, invited count, invite sent time | guest PII |
+| `rsvps` | one per household: attending (yes/no), updated time | guest PII by linkage |
 | `admins` | admin allow-list emails | credentials-adjacent; admin only |
 | `login_attempts` | phone or client identifier, time, outcome | guest PII; deleted after 30 days |
 
